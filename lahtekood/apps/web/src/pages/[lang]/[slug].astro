@@ -77,7 +77,7 @@ const alternateUrl = `/${altLang}/${getCategoryUrl(page.data.category, altLang)}
   ogImage={page.data.hero_image}
   alternateUrl={alternateUrl}
 >
-  <PageHero wide title={page.data.title} subtitle={page.data.description} imageUrl={page.data.hero_image} videoUrl={page.data.hero_video} />
+  <PageHero wide title={page.data.title} subtitle={page.data.category === 'workshopid' ? undefined : page.data.description} imageUrl={page.data.hero_image} videoUrl={page.data.hero_video} />
   <div class="wrap">
     <PerformanceList language={page.data.language} category={page.data.category} />
   </div>
