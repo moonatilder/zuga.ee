@@ -50,7 +50,7 @@ translated:
 
 # Movement Workshop for Families
 
-**ZUGA United Dancers**
+**Zuga United Dancers**
 
 The workshop takes place in a very friendly atmosphere with movement games, tasks chosen according to participants (no dance skills expected from anyone).
 
@@ -73,11 +73,11 @@ The workshop creates playful situations where everyone is equal and it's not cle
 
 Together we stretch, relax, laugh at ourselves, help each other, and also create choreography. From following each other, choreography emerges during the workshop that we dance together.
 
-The workshop is part of ZUGA's new performance preparation process, where the characters are parents, children, and their life together. The material created during the workshop serves as a starting point for creating a new performance.
+The workshop is part of Zuga's new performance preparation process, where the characters are parents, children, and their life together. The material created during the workshop serves as a starting point for creating a new performance.
 
-## ZUGA United Dancers
+## Zuga United Dancers
 
-The workshop is conducted by members of **ZUGA United Dancers**: a community of dancers and choreographers bound by seeking harmony through play. Their performances and creative work have received much recognition and attention and have traveled around the world.
+The workshop is conducted by members of **Zuga United Dancers**: a community of dancers and choreographers bound by seeking harmony through play. Their performances and creative work have received much recognition and attention and have traveled around the world.
 
 ## Feedback
 

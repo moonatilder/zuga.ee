@@ -124,7 +124,7 @@ const eventJsonLdItems = eventDates.map(ed => {
     ...(location && { location }),
     "performer": {
       "@type": "PerformingGroup",
-      "name": page.data.language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA',
+      "name": page.data.language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga',
     },
     ...(page.data.tickets?.platforms?.[0]?.url && {
       "offers": {

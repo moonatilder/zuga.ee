@@ -83,7 +83,7 @@ Together with children, we embark on a fantasy-filled journey and open many secr
 
 ## Performers
 
-United dancers of Zuga: Helen Reitsnik, Tiina Mölder, Kärt Tõnisson, Triin Lilleorg
+United Dancers of Zuga: Helen Reitsnik, Tiina Mölder, Kärt Tõnisson, Triin Lilleorg
 
 ---
 

@@ -23,7 +23,7 @@ const currentUrl = `${siteUrl}${Astro.url.pathname}`;
 const defaultOgImage = `${siteUrl}/og-image.jpg`;
 
 const et = language === 'et';
-const homeLabel = et ? 'Zuga Ühendatud Tantsijad, avaleht' : 'United Dancers of ZUGA, home';
+const homeLabel = et ? 'Zuga Ühendatud Tantsijad, avaleht' : 'United Dancers of Zuga, home';
 const langHref = alternateUrl ?? (et ? '/en/' : '/et/');
 const items = menuItems(language as 'et' | 'en', Astro.url.pathname);
 
@@ -35,7 +35,7 @@ const Contact = contactPage ? (await contactPage.render()).Content : null;
 const organizationJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "PerformingGroup",
-  "name": language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA',
+  "name": language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga',
   "url": siteUrl,
   "logo": `${siteUrl}/logo.svg`,
   "description": language === 'et'
@@ -53,11 +53,11 @@ const organizationJsonLd = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | {language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}</title>
+    <title>{title} | {language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga'}</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description" content={pageDescription} />
-    <meta name="author" content={language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'} />
+    <meta name="author" content={language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga'} />
     <link rel="canonical" href={currentUrl} />
 
     <!-- Hreflang alternates for bilingual SEO -->
@@ -69,7 +69,7 @@ const organizationJsonLd = JSON.stringify({
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={currentUrl} />
-    <meta property="og:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}`} />
+    <meta property="og:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga'}`} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={ogImage || defaultOgImage} />
     <meta property="og:locale" content={language === 'et' ? 'et_EE' : 'en_US'} />
@@ -77,7 +77,7 @@ const organizationJsonLd = JSON.stringify({
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={currentUrl} />
-    <meta name="twitter:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}`} />
+    <meta name="twitter:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of Zuga'}`} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage || defaultOgImage} />
 

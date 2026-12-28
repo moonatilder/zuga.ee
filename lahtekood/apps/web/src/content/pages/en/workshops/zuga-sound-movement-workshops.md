@@ -79,7 +79,7 @@ The sound movement workshop "Solo Journey Outdoors" is a movement journey outdoo
 
 The workshop can take place around your own home or wherever you happen to be. The weather is nice, you put on headphones and go where your feet take you. You can walk calmly, you can take on speed challenges. If you want to do something longer, pause the audio in between and play it again later so you can follow the guidelines.
 
-**Tiina Mölder** is a freelance dance artist, founding member of Zuga United Dancers, who works with movement in its various forms, which are all different branches of the same tree: dances, is a choreographer, creates movement settings for drama performances, teaches, collaborates with other directors and (dance) artists. Tiina is one of Zuga united dancers and authors of Zuga performances. Since 2014, she has created and performed dance performances for children and adults together with other Zuga United Dancers: "Zuga zuug zuh-zuh-zuh", "Võluvärk", "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
+**Tiina Mölder** is a freelance dance artist, founding member of Zuga United Dancers, who works with movement in its various forms, which are all different branches of the same tree: dances, is a choreographer, creates movement settings for drama performances, teaches, collaborates with other directors and (dance) artists. Tiina is one of Zuga United Dancers and authors of Zuga performances. Since 2014, she has created and performed dance performances for children and adults together with other Zuga United Dancers: "Zuga zuug zuh-zuh-zuh", "Võluvärk", "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
 
 ---
 

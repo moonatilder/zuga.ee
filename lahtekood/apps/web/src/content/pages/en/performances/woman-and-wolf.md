@@ -81,11 +81,11 @@ Bush Hartshorn graduated from Darlington College of Arts, worked as a project-ba
 
 **2007 Tantsuauhind (Estonian Theatre Union)**
 
-Zuga united dancers – concept, choreography and video direction for "Naine ja Hunt".
+Zuga United Dancers – concept, choreography and video direction for "Naine ja Hunt".
 
 **Philip Morris Estonian Dance Awards 2006** (awarded May 31, 2007)
 
-Creator of the Year 2006 – Zuga united dancers, production combining movement, word and video art "Naine ja hunt"
+Creator of the Year 2006 – Zuga United Dancers, production combining movement, word and video art "Naine ja hunt"
 
 **Estonian Theatre Annual Award** (Spring 2007)
 
