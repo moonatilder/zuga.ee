@@ -1,14 +1,20 @@
-# zuga.ee staatiline leht
+# Zuga Ühendatud Tantsijate koduleht
 
-Zuga Ühendatud Tantsijate koduleht (eesti ja inglise keeles) valmis HTML-failidena, avaldamiseks GitHub Pages'is harust `main`, kaustast `/ (root)`.
+Leht avaldatakse GitHub Pages'is harust `main`, kaustast `/ (root)`: https://moonatilder.github.io/zuga.ee/
 
-Lähtekood ja sisu on repos [mitselek/zuga.ee](https://github.com/mitselek/zuga.ee) (Astro). Siinsed HTML-failid on ehitusväljund, seega tee sisumuudatused seal ja uuenda siis see repo:
+- `lahtekood/apps/web/src/content/pages/` – tekstid ja etenduste kuupäevad (`et` ja `en`)
+- `lahtekood/apps/web/public/` – pildid, videod ja kirjatüübid
+- `lahtekood/apps/web/src/` – kujundus (Astro)
+- `lahtekood/knowledge-base/venues/` – toimumiskohad
+- kõik muu juurkaustas on valmis leht; neid faile käsitsi ei muudeta
+
+Pärast muudatust ehita leht uuesti ja laadi muudatused GitHubi:
 
 ```bash
-git clone https://github.com/mitselek/zuga.ee ../zuga-lahtekood
-sh tools/fix-slugs.sh ../zuga-lahtekood
-(cd ../zuga-lahtekood/apps/web && npm ci && npm run build)
-python3 tools/port.py ../zuga-lahtekood/apps/web/dist
+(cd lahtekood/apps/web && npm ci && npm test && npm run build)
+python3 tools/port.py
 ```
 
-Kalendri jaotus „Tulemas“ ja „Olnud“ arvutatakse ehitamise päeval, nii et pärast etendusi tuleb leht uuesti ehitada.
+Möödunud etendused kaovad „Tulemas“ alt ise, aga „Olnud“ alla jõuavad need järgmise ehitamisega.
+
+Algne lähtekood: [mitselek/zuga.ee](https://github.com/mitselek/zuga.ee).
