@@ -8,7 +8,7 @@ order: 1
 status: published
 original_url: https://www.zuga.ee/et/etendused-noorele-publikule-zugazuugzuh-zuh-zuh
 page_type: performance
-hero_image: /images/performances/zugazuugzuh-zuh-zuh/poster.jpg
+hero_image: /images/etendused-zugazuugzuh-hero.jpg
 gallery:
   - url: /images/performances/zugazuugzuh-zuh-zuh/photo-01.jpg
     description: Etenduse foto
