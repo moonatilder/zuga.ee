@@ -39,6 +39,9 @@ knowledge_base_sources:
     - persons/keili-retter.md
     - persons/oliver-kulpsoo.md
     - persons/tiina-molder.md
+premiere:
+  date: "2019-06-06"
+  venue_id: stl
 ---
 
 ## Tantsuetendus MÜRA

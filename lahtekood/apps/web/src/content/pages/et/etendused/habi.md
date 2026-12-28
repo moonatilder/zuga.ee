@@ -15,6 +15,7 @@ videos:
   - platform: youtube
     title: Zuga videotervitus
     url: https://www.youtube.com/embed/qp22v58UQnw
+premiere_date: '2021'
 ---
 
 # Häbi

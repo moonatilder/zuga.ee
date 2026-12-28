@@ -38,6 +38,9 @@ knowledge_base_sources:
     - "persons/helen-reitsnik.md"
     - "persons/triin-lilleorg.md"
     - "persons/kart-tonisson.md"
+premiere:
+  date: "2009-10-10"
+  venue_id: kanuti-gildi-saal
 ---
 
 # Zuga zuug zuh-zuh-zuh

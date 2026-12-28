@@ -34,6 +34,9 @@ knowledge_base_sources:
     - persons/kaja-kann.md
     - persons/kalle-tikas.md
     - persons/tiina-molder.md
+premiere:
+  date: "2006-02-26"
+  venue_id: kanuti-gildi-saal
 ---
 
 # Woman and Wolf

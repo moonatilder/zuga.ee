@@ -38,6 +38,9 @@ videos:
   - platform: youtube
     title: Zuga video greeting
     url: https://www.youtube.com/embed/qp22v58UQnw
+premiere:
+  date: "2016-10-15"
+  venue_id: stl
 ---
 
 # In The Mood

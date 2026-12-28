@@ -35,6 +35,9 @@ knowledge_base_sources:
     - persons/kalle-tikas.md
     - persons/tiina-molder.md
 
+premiere:
+  date: "2006-02-26"
+  venue_id: kanuti-gildi-saal
 ---
 # Naine ja hunt
 

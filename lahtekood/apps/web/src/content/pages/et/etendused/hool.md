@@ -49,6 +49,8 @@ knowledge_base_sources:
     - persons/reelika-palk.md
     - persons/tiina-molder.md
 
+premiere:
+  date: "2024-09-21"
 ---
 
 ## Tantsuetendus "Hool"

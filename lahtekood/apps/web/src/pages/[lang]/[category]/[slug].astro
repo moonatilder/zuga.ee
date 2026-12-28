@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.astro';
 import PerformanceGallery from '../../../components/PerformanceGallery.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import AudioEmbed from '../../../components/AudioEmbed.astro';
+import Archive from '../../../components/Archive.astro';
 import EventList from '../../../components/EventList.astro';
 import { formatDate, past, upcoming } from '../../../utils/events';
 import { getCategoryUrl } from '../../../utils/routes';
@@ -160,6 +161,7 @@ const eventJsonLdItems = eventDates.map(ed => {
   )}
 
   <article class="prose"><Content /></article>
+  {page.data.page_type === 'archive' && <section class="part"><Archive language={page.data.language as 'et' | 'en'} /></section>}
 
   {next.length > 0 && (
     <section class="part" data-upcoming>

@@ -52,6 +52,9 @@ knowledge_base_sources:
     - persons/tiina-molder.md
     - persons/triin-lilleorg.md
 
+premiere:
+  date: "2016-10-15"
+  venue_id: stl
 ---
 
 "meeleKolu" on Zuga Ühendatud Tantsijate lavastus vaguratele mürsikutele ja avastavatele kainikutele ja nende peredele.

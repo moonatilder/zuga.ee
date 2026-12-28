@@ -1,0 +1,47 @@
+---
+/**
+ * Arhiiv aastate kaupa. Lavastused, millel on oma leht, tulevad siia ise
+ * (esietenduse aasta järgi); ülejäänud on kirjas failis src/data/arhiiv.json.
+ */
+import { getCollection } from 'astro:content';
+import VenueInfo from './VenueInfo.astro';
+import extra from '../data/arhiiv.json';
+import { formatDate } from '../utils/events';
+import { pageUrl } from '../utils/pages';
+
+interface Props { language: 'et' | 'en' }
+const { language } = Astro.props;
+const pages = await getCollection('pages', ({ data }) =>
+  data.status === 'published' && data.type === 'detail' && data.category === 'etendused' && data.language === language);
+
+const items = [
+  ...pages.map(p => {
+    const date = p.data.premiere?.date ?? String(p.data.premiere_date ?? '');
+    return {
+      sort: date, year: date.slice(0, 4), title: p.data.title, text: /photo gallery$/.test(p.data.description ?? '') ? undefined : p.data.description, href: pageUrl(p),
+      image: p.data.hero_image, date: p.data.premiere?.date, venue_id: p.data.premiere?.venue_id,
+    };
+  }).filter(i => i.year),
+  ...extra.map(e => ({
+    sort: e.year, year: e.year, title: e.title[language], text: e.text[language], venue_id: e.venue_id,
+    href: undefined, image: undefined, date: undefined,
+  })),
+].sort((a, b) => a.sort.localeCompare(b.sort));
+---
+<ol class="archive">
+  {items.map((i, n) => (
+    <li>
+      <span class="year">{i.year !== items[n - 1]?.year && i.year}</span>
+      <div>
+        <h2>{i.href ? <a href={i.href}>{i.title}</a> : i.title}</h2>
+        {i.text && <p>{i.text}</p>}
+        {(i.date || i.venue_id) && (
+          <p class="meta">
+            {i.date && formatDate(i.date)}{i.date && i.venue_id && ', '}{i.venue_id && <VenueInfo venueId={i.venue_id} language={language} />}
+          </p>
+        )}
+      </div>
+      {i.image && <img src={i.image} alt="" loading="lazy" />}
+    </li>
+  ))}
+</ol>

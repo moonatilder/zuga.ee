@@ -40,6 +40,8 @@ knowledge_base_sources:
     - persons/lauri-dag-tuur.md
     - persons/paar-parenson.md
     - persons/tiina-molder.md
+premiere:
+  date: "2022-12-04"
 ---
 
 # Uperpall
