@@ -2,7 +2,7 @@
 title: Töötoad
 slug: workshopid
 language: et
-description: Zuga workshopid ja töötoad
+description: Zuga töötoad
 type: section
 category: workshopid
 order: 100
