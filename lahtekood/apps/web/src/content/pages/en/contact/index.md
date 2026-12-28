@@ -11,4 +11,6 @@ page_type: landing
 
 # Contact
 
-info@zuga.ee
+molder.tiina@gmail.ee\
+pille@stl.ee\
+helen@stunts.ee
