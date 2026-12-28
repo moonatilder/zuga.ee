@@ -1,0 +1,28 @@
+---
+import VenueInfo from './VenueInfo.astro';
+import { formatDate, type EventDate } from '../utils/events';
+import { pageUrl } from '../utils/pages';
+
+interface Props { events: EventDate[]; language: 'et' | 'en'; isPast?: boolean; /** Lavastuse enda lehel on pealkirja asemel koht */ onOwnPage?: boolean }
+const { events, language, isPast = false, onOwnPage = false } = Astro.props;
+const et = language === 'et';
+const premiereLabel = et ? 'Esietendus' : 'Premiere';
+---
+{events.length > 0 && (
+  <ul class="events">
+    {events.map(e => (
+      <li data-until={isPast ? undefined : e.date}>
+        <time datetime={e.time ? `${e.date}T${e.time}` : e.date}><b>{formatDate(e.date)}</b>{e.time}</time>
+        <div class="what">
+          <h3>{onOwnPage ? e.venue_id && <VenueInfo venueId={e.venue_id} language={language} /> : <a href={pageUrl(e.page)}>{e.page.data.title}</a>}</h3>
+          <p class="meta">
+            {!onOwnPage && e.venue_id && <VenueInfo venueId={e.venue_id} language={language} />}
+            {e.isPremiere && e.notes !== premiereLabel && <><br />{premiereLabel}</>}
+            {e.notes && <><br />{e.notes}</>}
+          </p>
+        </div>
+        {!isPast && e.ticketUrl && <a class="round" href={e.ticketUrl}>{et ? <>Osta<br />pilet</> : <>Buy<br />ticket</>}</a>}
+      </li>
+    ))}
+  </ul>
+)}

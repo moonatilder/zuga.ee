@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import ContentCard from './ContentCard.astro';
+import { byPremiere, pageUrl } from '../utils/pages';
+
+interface Props { language: string; category: string }
+const { language, category } = Astro.props;
+const et = language === 'et';
+const pages = (await getCollection('pages', ({ data }) =>
+  data.status === 'published' && data.type === 'detail' && data.language === language && data.category === category)).sort(byPremiere);
+
+const meta = ({ premiere, age_recommendation: age, duration }: any) => [
+  premiere && `${et ? 'Esietendus' : 'Premiere'}: ${premiere.date.slice(0, 4)}`,
+  age && `${et ? 'Vanus' : 'Age'}: ${age}`,
+  duration && `${et ? 'Kestus' : 'Duration'}: ${duration} min`,
+].filter(Boolean);
+---
+<div class="cards">
+  {pages.map(page => <ContentCard title={page.data.title} href={pageUrl(page)} image={page.data.hero_image} meta={meta(page.data)} />)}
+</div>

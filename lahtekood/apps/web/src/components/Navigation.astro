@@ -1,0 +1,16 @@
+---
+import { getCategoryUrl } from '../utils/routes';
+interface Props { language: 'et' | 'en' }
+const { language } = Astro.props;
+const et = language === 'et';
+const base = `/${language}/`;
+const items = [
+  { label: et ? 'Kava' : 'Calendar', href: et ? '/et/kalender/tulemas' : '/en/calendar/upcoming', match: base + getCategoryUrl('kalender', language) },
+  { label: et ? 'Etendused' : 'Performances', href: base + getCategoryUrl('etendused', language), match: base + getCategoryUrl('etendused', language) },
+  { label: et ? 'Töötoad' : 'Workshops', href: base + getCategoryUrl('workshopid', language), match: base + getCategoryUrl('workshopid', language) },
+  { label: et ? 'Meist' : 'About', href: `${base}#meist`, match: base + 'about' },
+  { label: et ? 'Kontakt' : 'Contact', href: '#kontakt', match: '' },
+];
+const current = (match: string) => (match && Astro.url.pathname.startsWith(match) ? 'page' : undefined);
+---
+{items.map(i => <a href={i.href} aria-current={current(i.match)}>{i.label}</a>)}

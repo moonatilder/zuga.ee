@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import { getCategoryUrl } from '../../utils/routes';
+import PerformanceList from '../../components/PerformanceList.astro';
+
+export async function getStaticPaths() {
+  const allPages = await getCollection('pages', ({ data }) => {
+    return data.status === 'published';
+  });
+
+  const paths = [];
+
+  for (const page of allPages) {
+    // Skip files in nested folders - they're handled by [lang]/[category]/[slug].astro
+    // Files in folders have page.id like "en/performances/for-adults/shame"
+    const pathAfterLang = page.id.replace(/^(en|et)\//, '').replace(/\.md$/, '');
+    if (pathAfterLang.includes('/')) {
+      continue; // Skip nested files
+    }
+
+    // Skip calendar pages - they're handled by [lang]/kalender/[...slug].astro
+    if (page.data.category === 'kalender') {
+      continue;
+    }
+
+    const slug = pathAfterLang;
+
+    // For detail pages, create redirect to new hierarchical URL
+    if (page.data.type === 'detail') {
+      paths.push({
+        params: {
+          lang: page.data.language,
+          slug: slug,
+        },
+        props: {
+          page,
+          redirect: `/${page.data.language}/${page.data.category}/${slug}`,
+        },
+      });
+    }
+    // For section pages, render normally
+    else if (page.data.type === 'section') {
+      paths.push({
+        params: {
+          lang: page.data.language,
+          slug: slug,
+        },
+        props: { page },
+      });
+    }
+    // Skip home pages (handled by [lang]/index.astro)
+  }
+
+  return paths;
+}
+
+const { page, redirect } = Astro.props;
+
+// If this is a detail page, redirect to new hierarchical URL
+if (redirect) {
+  return Astro.redirect(redirect, 301);
+}
+
+
+// Compute alternate language URL for hreflang
+const altLang = page.data.language === 'et' ? 'en' : 'et';
+const alternateUrl = `/${altLang}/${getCategoryUrl(page.data.category, altLang)}`;
+---
+
+<BaseLayout
+  title={page.data.title}
+  description={page.data.description}
+  language={page.data.language}
+  ogImage={page.data.hero_image}
+  alternateUrl={alternateUrl}
+>
+  <PageHero title={page.data.title} subtitle={page.data.description} imageUrl={page.data.hero_image} videoUrl={page.data.hero_video} />
+  <div class="wrap">
+    <PerformanceList language={page.data.language} category={page.data.category} />
+  </div>
+  {page.data.videos && <section class="part"><VideoEmbed videos={page.data.videos} /></section>}
+</BaseLayout>

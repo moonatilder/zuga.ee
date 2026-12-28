@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+  language: string;
+  ogImage?: string;
+  alternateUrl?: string;
+}
+
+const { title, description, language, ogImage, alternateUrl } = Astro.props;
+const alternateLang = language === 'et' ? 'en' : 'et';
+const defaultDescription = language === 'et'
+  ? 'Kaasaegne teater lastele ja täiskasvanutele'
+  : 'Contemporary theatre for children and adults';
+const pageDescription = description || defaultDescription;
+const siteUrl = 'https://zuga.ee';
+const currentUrl = `${siteUrl}${Astro.url.pathname}`;
+const defaultOgImage = `${siteUrl}/og-image.jpg`;
+
+const et = language === 'et';
+const homeLabel = et ? 'Zuga Ühendatud Tantsijad, avaleht' : 'United Dancers of ZUGA, home';
+const calendarUrl = et ? '/et/kalender/tulemas' : '/en/calendar/upcoming';
+
+// Kontaktiandmed tulevad lehelt content/pages/<keel>/kontakt
+const [contactPage] = await getCollection('pages', ({ data }) => data.category === 'contact' && data.language === language);
+const Contact = contactPage ? (await contactPage.render()).Content : null;
+
+// JSON-LD Organization structured data
+const organizationJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "PerformingGroup",
+  "name": language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA',
+  "url": siteUrl,
+  "logo": `${siteUrl}/logo.svg`,
+  "description": language === 'et'
+    ? 'Kaasaegne teater lastele ja täiskasvanutele'
+    : 'Contemporary theatre for children and adults',
+  "sameAs": [
+    "https://www.facebook.com/ZugaDance",
+    "https://www.instagram.com/zugadance",
+  ],
+});
+---
+
+<!DOCTYPE html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | {language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'} />
+    <link rel="canonical" href={currentUrl} />
+
+    <!-- Hreflang alternates for bilingual SEO -->
+    <link rel="alternate" hreflang={language} href={currentUrl} />
+    {alternateUrl && (
+      <link rel="alternate" hreflang={alternateLang} href={`${siteUrl}${alternateUrl}`} />
+    )}
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}`} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImage || defaultOgImage} />
+    <meta property="og:locale" content={language === 'et' ? 'et_EE' : 'en_US'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={currentUrl} />
+    <meta name="twitter:title" content={`${title} | ${language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA'}`} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage || defaultOgImage} />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#000000" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={organizationJsonLd} />
+    <slot name="json-ld" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip">{et ? 'Jätka põhisisu juurde' : 'Skip to main content'}</a>
+
+    <div class="rail">
+      <a class="badge" href={calendarUrl}>{et ? 'Kava' : 'Dates'}</a>
+      <a class="logo" href={`/${language}/`} aria-label={homeLabel}><img src="/logo.svg" alt="" width="256" height="99" /></a>
+      <LanguageSwitcher currentLang={language} href={alternateUrl} />
+    </div>
+    <nav class="stripes" aria-label={et ? 'Põhimenüü' : 'Main menu'}><Navigation language={language as 'et' | 'en'} /></nav>
+
+    <div class="topbar">
+      <a class="logo" href={`/${language}/`} aria-label={homeLabel}><img src="/logo.svg" alt="" width="256" height="99" /></a>
+      <LanguageSwitcher currentLang={language} href={alternateUrl} />
+      <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" data-close={et ? 'Sulge' : 'Close'}>{et ? 'Menüü' : 'Menu'}</button>
+    </div>
+    <nav class="menu" id="menu" hidden aria-label={et ? 'Menüü' : 'Menu'}><Navigation language={language as 'et' | 'en'} /></nav>
+
+    <div class="site">
+      <main id="main-content"><slot /></main>
+      <footer class="contact wrap" id="kontakt">
+        <div class="cols">
+          <h2 class="title">{et ? 'Kontakt' : 'Contact'}</h2>
+          <div class="text">{Contact && <Contact />}</div>
+          <p class="big"><a href="https://www.facebook.com/ZugaDance">Facebook</a><br /><a href="https://www.instagram.com/zugadance">Instagram</a></p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const button = document.getElementById('menu-button')!;
+      const menu = document.getElementById('menu')!;
+      const openLabel = button.textContent!;
+      const toggle = (open: boolean) => {
+        menu.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? button.dataset.close! : openLabel;
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      button.addEventListener('click', () => toggle(menu.hidden));
+      menu.addEventListener('click', e => { if ((e.target as Element).closest('a')) toggle(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
+      matchMedia('(min-width: 761px)').addEventListener('change', () => toggle(false));
+
+      // Leht on staatiline: peida "Tulemas" alt ka need etendused, mis on pärast ehitamist möödunud
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Tallinn' }).format(new Date());
+      document.querySelectorAll<HTMLElement>('[data-until]').forEach(el => { if (el.dataset.until! < today) el.remove(); });
+      document.querySelectorAll<HTMLElement>('[data-upcoming]').forEach(el => {
+        if (!el.querySelector('[data-until]')) el.querySelector<HTMLElement>('[data-empty]')?.removeAttribute('hidden');
+      });
+    </script>
+  </body>
+</html>

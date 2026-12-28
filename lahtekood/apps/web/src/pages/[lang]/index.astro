@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventList from '../../components/EventList.astro';
+import PerformanceList from '../../components/PerformanceList.astro';
+import { formatDate, past, upcoming } from '../../utils/events';
+import { pageUrl } from '../../utils/pages';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => data.status === 'published' && data.type === 'home');
+  return pages.map(page => ({ params: { lang: page.data.language }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const language = page.data.language as 'et' | 'en';
+const et = language === 'et';
+
+const pages = await getCollection('pages', ({ data }) => data.status === 'published' && data.language === language && data.type === 'detail');
+const [about] = await getCollection('pages', ({ data }) => data.type === 'section' && data.category === 'about' && data.language === language);
+const { Content } = await about.render();
+const events = pages.filter(p => ['etendused', 'workshopid'].includes(p.data.category));
+const next = upcoming(events).slice(0, 6);
+const recent = past(events).slice(0, 5);
+const aboutPages = pages.filter(p => ['about', 'gallery'].includes(p.data.category) && !p.id.includes('zuga-toeoed-ja-etendused'));
+const calendar = et ? '/et/kalender/tulemas' : '/en/calendar/upcoming';
+const archive = et ? '/et/kalender/olnud' : '/en/calendar/past';
+---
+
+<BaseLayout
+  title={et ? page.data.title : 'Zuga'}
+  description={page.data.description}
+  language={language}
+  ogImage={page.data.hero_image}
+  alternateUrl={et ? '/en/' : '/et/'}
+>
+  <section class="hero" id="hero">
+    <img src={page.data.hero_image} alt="" fetchpriority="high" />
+    <div>
+      <h1>{et ? <>Zuga<br />Ühendatud<br />Tantsijad</> : <>United<br />Dancers<br />of Zuga</>}</h1>
+      {next[0] && (
+        <a class="round next" href={pageUrl(next[0].page)} data-until={next[0].date}>
+          <span>{et ? 'Järgmisena' : 'Next up'}</span>
+          <strong>{next[0].page.data.title}</strong>
+          <span>{formatDate(next[0].date)}</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {next.length > 0 ? (
+    <section class="wrap" data-upcoming>
+      <div class="heading"><h2 class="title">{et ? 'Kava' : 'Calendar'}</h2><a class="more" href={calendar}>{et ? 'Kogu kava' : 'Full calendar'}</a></div>
+      <EventList events={next} language={language} />
+      <p data-empty hidden>{et ? 'Tulevasi etendusi hetkel kirjas ei ole.' : 'No upcoming performances at the moment.'}</p>
+    </section>
+  ) : (
+    <section class="wrap">
+      <div class="heading"><h2 class="title">{et ? 'Viimati laval' : 'Recently on stage'}</h2><a class="more" href={archive}>{et ? 'Kõik varasemad' : 'All past dates'}</a></div>
+      <EventList events={recent} language={language} isPast />
+    </section>
+  )}
+
+  <section class="about wrap" id="meist">
+    <div class="cols">
+      <h2 class="title">{et ? 'Meist' : 'About'}</h2>
+      <div>
+        <div class="text"><Content /></div>
+        <ul>{aboutPages.map(p => <li><a class="more" href={pageUrl(p)}>{p.data.title}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="etendused">
+    <div class="heading"><h2 class="title">{et ? 'Etendused' : 'Performances'}</h2></div>
+    <PerformanceList language={language} category="etendused" />
+  </section>
+
+  <section class="wrap" id="tootoad">
+    <div class="heading"><h2 class="title">{et ? 'Töötoad' : 'Workshops'}</h2></div>
+    <PerformanceList language={language} category="workshopid" />
+  </section>
+</BaseLayout>

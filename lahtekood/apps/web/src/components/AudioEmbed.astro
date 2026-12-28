@@ -1,0 +1,51 @@
+---
+interface AudioItem {
+  platform: 'soundcloud' | 'err' | 'custom';
+  track_id?: string;
+  title?: string;
+  url: string;
+  source?: string;
+  date?: string;
+}
+
+interface Props {
+  audio: AudioItem[];
+}
+
+const { audio } = Astro.props;
+
+/**
+ * Extract SoundCloud track ID from URL
+ * Supports:
+ * - https://soundcloud.com/user/track-name
+ * - https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/TRACK_ID
+ * - https://api.soundcloud.com/tracks/TRACK_ID
+ */
+function extractSoundCloudId(url: string): string | null {
+  // Extract from embed URL: w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/TRACK_ID
+  const embedMatch = url.match(/tracks%2F(\d+)/);
+  if (embedMatch) return embedMatch[1];
+
+  // Extract from API URL: api.soundcloud.com/tracks/TRACK_ID
+  const apiMatch = url.match(/api\.soundcloud\.com\/tracks\/(\d+)/);
+  if (apiMatch) return apiMatch[1];
+
+  // Extract from standard URL: soundcloud.com/user/track-name
+  // Note: Standard URLs don't have numeric IDs, so we return null
+  // The embed URL format is preferred for SoundCloud
+  return null;
+}
+---
+
+<div class="players">
+  {audio.map(track => (
+    <div>
+      {track.title && <h3>{track.title}{track.source && `, ${track.source}`}</h3>}
+      {track.platform === 'soundcloud' ? (
+        <iframe height="166" style="height:166px" allow="autoplay" src={track.url} title={track.title || 'Audio'} loading="lazy"></iframe>
+      ) : (
+        <audio controls preload="none" src={track.url} style="width:100%"></audio>
+      )}
+    </div>
+  ))}
+</div>

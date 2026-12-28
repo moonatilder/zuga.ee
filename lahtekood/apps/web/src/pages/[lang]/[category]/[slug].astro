@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PerformanceGallery from '../../../components/PerformanceGallery.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import AudioEmbed from '../../../components/AudioEmbed.astro';
+import EventList from '../../../components/EventList.astro';
+import { formatDate, past, upcoming } from '../../../utils/events';
+import { getCategoryUrl } from '../../../utils/routes';
+import { getVenue, getVenueName } from '../../../utils/venues';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => {
+    // Only generate routes for detail pages with published status
+    return data.status === 'published' && data.type === 'detail';
+  });
+
+  return pages.map(page => {
+    // Extract slug from page.id (file path)
+    // Handle both flat structure (en/file.md) and nested structure (en/folder/file.md)
+    let slug = page.id.replace(/^(en|et)\//, '').replace(/\.md$/, '');
+
+    // If file is in nested folder, extract just the filename
+    // e.g., "performances/for-adults/shame" -> "shame"
+    if (slug.includes('/')) {
+      slug = slug.split('/').pop() || slug;
+    }
+
+    // Use frontmatter slug if available (it's the canonical source)
+    const frontmatterSlug = page.data.slug;
+    if (frontmatterSlug) {
+      // Extract filename from frontmatter slug if it contains path separators
+      slug = frontmatterSlug.includes('/')
+        ? frontmatterSlug.split('/').pop()
+        : frontmatterSlug;
+    }
+
+    // Translate category for URL based on language
+    const categoryUrl = getCategoryUrl(page.data.category, page.data.language);
+
+    return {
+      params: {
+        lang: page.data.language,
+        category: categoryUrl,
+        slug: slug,
+      },
+      props: { page },
+    };
+  });
+}
+
+const { page } = Astro.props;
+const { Content } = await page.render();
+// Compute alternate language URL for hreflang
+const altLang = page.data.language === 'et' ? 'en' : 'et';
+const translation = page.data.translated?.find((t: { language: string }) => t.language === altLang);
+const altCategoryUrl = getCategoryUrl(page.data.category, altLang);
+const alternateUrl = translation ? `/${altLang}/${altCategoryUrl}/${translation.slug}` : undefined;
+
+// Section titles based on language
+const sectionTitles = {
+  audio: page.data.language === 'et' ? 'Helid' : 'Audio',
+  gallery: page.data.language === 'et' ? 'Pildid' : 'Gallery',
+  video: page.data.language === 'et' ? 'Videod' : 'Videos',
+};
+
+// Lühiandmed avaploki all
+const et = page.data.language === 'et';
+const list = (value: unknown) => (Array.isArray(value) ? value.join(', ') : value);
+const { credits, duration, age_recommendation: age, premiere, venue } = page.data;
+const facts = [
+  [et ? 'Lavastajad' : 'Directors', list(credits?.directors)],
+  [et ? 'Kestus' : 'Duration', duration && `${duration} min`],
+  [et ? 'Vanus' : 'Age', age],
+  [et ? 'Esietendus' : 'Premiere', premiere && formatDate(premiere.date)],
+  [et ? 'Koht' : 'Venue', premiere?.venue_id ? getVenueName(premiere.venue_id, page.data.language as 'et' | 'en') : venue],
+].filter(([, value]) => value);
+const next = upcoming([page]);
+const previous = past([page]);
+
+// Build DanceEvent JSON-LD for pages with showings or premiere
+const eventDates: Array<{ date: string; time?: string; venue_id?: string }> = [];
+if (page.data.premiere?.date) {
+  eventDates.push({
+    date: page.data.premiere.date,
+    time: page.data.premiere.time,
+    venue_id: page.data.premiere.venue_id,
+  });
+}
+if (page.data.showings) {
+  for (const showing of page.data.showings) {
+    eventDates.push({
+      date: showing.date,
+      time: showing.time,
+      venue_id: showing.venue_id || page.data.premiere?.venue_id,
+    });
+  }
+}
+
+const siteUrl = 'https://zuga.ee';
+const eventJsonLdItems = eventDates.map(ed => {
+  const startDate = ed.time ? `${ed.date}T${ed.time}:00+02:00` : ed.date;
+  const venue = ed.venue_id ? getVenue(ed.venue_id) : undefined;
+  const location = venue ? {
+    "@type": "Place" as const,
+    "name": getVenueName(ed.venue_id!, page.data.language as 'et' | 'en'),
+    "address": {
+      "@type": "PostalAddress" as const,
+      "streetAddress": venue.address.street,
+      "addressLocality": venue.address.city,
+      "addressCountry": venue.address.country,
+    },
+  } : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "DanceEvent",
+    "name": page.data.title,
+    "description": page.data.description,
+    "startDate": startDate,
+    "image": page.data.hero_image ? `${siteUrl}${page.data.hero_image}` : undefined,
+    "url": `${siteUrl}${Astro.url.pathname}`,
+    ...(location && { location }),
+    "performer": {
+      "@type": "PerformingGroup",
+      "name": page.data.language === 'et' ? 'Zuga Ühendatud Tantsijad' : 'United Dancers of ZUGA',
+    },
+    ...(page.data.tickets?.platforms?.[0]?.url && {
+      "offers": {
+        "@type": "Offer",
+        "url": page.data.tickets.platforms[0].url,
+        "availability": page.data.tickets.on_sale ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+      },
+    }),
+  };
+});
+---
+
+<BaseLayout
+  title={page.data.title}
+  description={page.data.description}
+  language={page.data.language}
+  ogImage={page.data.hero_image}
+  alternateUrl={alternateUrl}
+>
+  {eventJsonLdItems.map(item => (
+    <script slot="json-ld" type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))}
+
+  <PageHero
+    title={page.data.title}
+    subtitle={page.data.description}
+    imageUrl={page.data.hero_image}
+    videoUrl={page.data.hero_video}
+  />
+
+  {facts.length > 0 && (
+    <dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  )}
+
+  <article class="prose"><Content /></article>
+
+  {next.length > 0 && (
+    <section class="part" data-upcoming>
+      <h2>{et ? 'Tulemas' : 'Upcoming'}</h2>
+      <EventList onOwnPage events={next} language={page.data.language as 'et' | 'en'} />
+    </section>
+  )}
+  {page.data.showings && previous.length > 0 && (
+    <section class="part">
+      <details>
+        <summary>{et ? `Varasemad etendused (${previous.length})` : `Past performances (${previous.length})`}</summary>
+        <EventList onOwnPage events={previous} language={page.data.language as 'et' | 'en'} isPast />
+      </details>
+    </section>
+  )}
+  {page.data.audio?.length > 0 && (
+    <section class="part"><h2>{sectionTitles.audio}</h2><AudioEmbed audio={page.data.audio} /></section>
+  )}
+  {page.data.gallery?.length > 0 && (
+    <section class="part"><h2>{sectionTitles.gallery}</h2><PerformanceGallery images={page.data.gallery} /></section>
+  )}
+  {page.data.videos?.length > 0 && (
+    <section class="part"><h2>{sectionTitles.video}</h2><VideoEmbed videos={page.data.videos} /></section>
+  )}
+</BaseLayout>

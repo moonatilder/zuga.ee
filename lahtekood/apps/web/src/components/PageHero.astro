@@ -1,0 +1,11 @@
+---
+interface Props { title: string; subtitle?: string; imageUrl?: string; videoUrl?: string }
+const { title, subtitle, imageUrl, videoUrl } = Astro.props;
+---
+<header class="cover">
+  <h1>{title}</h1>
+  {subtitle && <p>{subtitle}</p>}
+  {videoUrl ? (
+    <video class="media" autoplay muted loop playsinline preload="metadata" poster={imageUrl}><source src={videoUrl} type="video/mp4" /></video>
+  ) : imageUrl && <img class="media" src={imageUrl} alt="" />}
+</header>

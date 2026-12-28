@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import EventList from '../../../components/EventList.astro';
+import { past, upcoming } from '../../../utils/events';
+import { getCategoryUrl } from '../../../utils/routes';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => {
+    return data.status === 'published' && data.category === 'kalender';
+  });
+
+  const paths = [];
+
+  // Create routes for main calendar pages and sub-pages
+  for (const page of pages) {
+    const calendarSlug = getCategoryUrl('kalender', page.data.language);
+
+    // Main calendar page (kalender/calendar) - route should be /{lang}/kalender or /{lang}/calendar
+    if (page.data.slug === 'kalender' || page.data.slug === 'calendar') {
+      paths.push({
+        params: {
+          lang: page.data.language,
+          calendarSlug,
+          slug: undefined, // Base route
+        },
+        props: { page },
+      });
+    } else {
+      // Sub-pages (tulemas/upcoming, olnud/past)
+      paths.push({
+        params: {
+          lang: page.data.language,
+          calendarSlug,
+          slug: page.data.slug,
+        },
+        props: { page },
+      });
+    }
+  }
+
+  // Also create routes for upcoming/past pages even if markdown files don't exist
+  // These are dynamic routes that query events
+  const languages = ['et', 'en'];
+  for (const lang of languages) {
+    const calendarSlug = getCategoryUrl('kalender', lang);
+
+    // Upcoming page
+    paths.push({
+      params: {
+        lang,
+        calendarSlug,
+        slug: lang === 'et' ? 'tulemas' : 'upcoming',
+      },
+      props: {
+        page: null, // Will be handled in component
+        isDynamic: true,
+        pageType: 'upcoming',
+      },
+    });
+    // Past page
+    paths.push({
+      params: {
+        lang,
+        calendarSlug,
+        slug: lang === 'et' ? 'olnud' : 'past',
+      },
+      props: {
+        page: null,
+        isDynamic: true,
+        pageType: 'past',
+      },
+    });
+  }
+
+  return paths;
+}
+
+const { page, isDynamic, pageType } = Astro.props;
+const slug = Astro.params.slug || '';
+
+// Handle dynamic pages (upcoming/past) that don't have markdown files
+let pageData = page;
+
+if (isDynamic && !page) {
+  // Create virtual page data for dynamic routes
+  if (pageType === 'upcoming') {
+    pageData = {
+      data: {
+        title: Astro.params.lang === 'et' ? 'Tulemas' : 'Upcoming',
+        description: Astro.params.lang === 'et'
+          ? 'Tulevased ZUGA üritused'
+          : 'Upcoming ZUGA events',
+        language: Astro.params.lang,
+        category: 'kalender',
+      },
+    };
+  } else if (pageType === 'past') {
+    pageData = {
+      data: {
+        title: Astro.params.lang === 'et' ? 'Olnud' : 'Past',
+        description: Astro.params.lang === 'et'
+          ? 'Varasemad ZUGA üritused'
+          : 'Past ZUGA events',
+        language: Astro.params.lang,
+        category: 'kalender',
+      },
+    };
+  }
+}
+
+const currentLang = pageData.data.language as 'et' | 'en';
+const et = currentLang === 'et';
+const base = `/${currentLang}/${getCategoryUrl('kalender', currentLang)}`;
+const events = await getCollection('pages', ({ data }) =>
+  data.status === 'published' && data.language === currentLang && ['etendused', 'workshopid'].includes(data.category));
+const isPast = slug === 'olnud' || slug === 'past';
+const isUpcoming = slug === 'tulemas' || slug === 'upcoming';
+
+// Compute alternate language URL for hreflang
+const altLang = currentLang === 'et' ? 'en' : 'et';
+const altCalendarSlug = getCategoryUrl('kalender', altLang);
+let altSubSlug = slug;
+if (slug === 'tulemas' || slug === 'upcoming') altSubSlug = altLang === 'et' ? 'tulemas' : 'upcoming';
+else if (slug === 'olnud' || slug === 'past') altSubSlug = altLang === 'et' ? 'olnud' : 'past';
+const alternateUrl = altSubSlug ? `/${altLang}/${altCalendarSlug}/${altSubSlug}` : `/${altLang}/${altCalendarSlug}/`;
+
+---
+
+<BaseLayout
+  title={pageData.data.title}
+  description={pageData.data.description}
+  language={pageData.data.language}
+  ogImage={pageData.data.hero_image}
+  alternateUrl={alternateUrl}
+>
+  <PageHero title={pageData.data.title} subtitle={pageData.data.description} />
+
+  {!isPast && (
+    <section class="wrap" data-upcoming>
+      {!isUpcoming && <h2 class="title">{et ? 'Tulemas' : 'Upcoming'}</h2>}
+      <EventList events={upcoming(events)} language={currentLang} />
+      <p data-empty hidden={upcoming(events).length > 0}>{et ? 'Tulevasi etendusi hetkel kirjas ei ole.' : 'No upcoming performances at the moment.'}</p>
+      {isUpcoming && <p><a class="more" href={`${base}/${et ? 'olnud' : 'past'}`}>{et ? 'Varasemad etendused' : 'Past performances'}</a></p>}
+    </section>
+  )}
+  {!isUpcoming && (
+    <section class="wrap">
+      {!isPast && <h2 class="title">{et ? 'Olnud' : 'Past'}</h2>}
+      <EventList events={past(events)} language={currentLang} isPast />
+      {isPast && <p><a class="more" href={`${base}/${et ? 'tulemas' : 'upcoming'}`}>{et ? 'Tulevased etendused' : 'Upcoming performances'}</a></p>}
+    </section>
+  )}
+</BaseLayout>
