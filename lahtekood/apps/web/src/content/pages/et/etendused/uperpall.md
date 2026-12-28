@@ -40,6 +40,7 @@ knowledge_base_sources:
     - persons/lauri-dag-tuur.md
     - persons/paar-parenson.md
     - persons/tiina-molder.md
+card_note: Koostöö Eesti Noorsooteatriga
 premiere:
   date: "2022-12-04"
 ---
@@ -56,7 +57,8 @@ Eesti Noorsooteatri kunstilise juhi Mirko Rajase sõnul on "see tõesti väga om
 
 "Uperpall" on koguperelavastus, kus on põimitud nii füüsiline kui ka visuaalteater.
 
-**Esietendus:** 4. detsember 2022, Ferdinandi saal (Eesti Noorsootheater)
+**Esietendus:** 4. detsember 2022, Ferdinandi saal (Eesti Noorsooteater)
+**Koostöö:** Eesti Noorsooteater
 
 ## Lavastusmeeskond
 

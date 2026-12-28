@@ -39,6 +39,7 @@ knowledge_base_sources:
     - persons/lauri-dag-tuur.md
     - persons/paar-parenson.md
     - persons/tiina-molder.md
+card_note: In collaboration with the Estonian Youth Theatre
 premiere:
   date: "2022-12-04"
 ---
@@ -56,6 +57,7 @@ According to the artistic director of the Estonian Youth Theatre, Mirko Rajas, "
 "Topsy-Turvy" is a family performance that weaves together both physical and visual theatre.
 
 **Premiere:** December 4, 2022, Ferdinand Hall (Estonian Youth Theatre)
+**In collaboration with:** Estonian Youth Theatre
 
 ## Creative Team
 

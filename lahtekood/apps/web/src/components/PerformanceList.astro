@@ -9,7 +9,8 @@ const et = language === 'et';
 const pages = (await getCollection('pages', ({ data }) =>
   data.status === 'published' && data.type === 'detail' && data.language === language && data.category === category)).sort(byPremiere);
 
-const meta = (premiere: string, { age_recommendation: age, duration }: any) => [
+const meta = (premiere: string, { age_recommendation: age, duration, card_note }: any) => [
+  card_note,
   premiere && `${et ? 'Esietendus' : 'Premiere'}: ${premiere.slice(0, 4)}`,
   age && `${et ? 'Vanus' : 'Age'}: ${age}`,
   duration && `${et ? 'Kestus' : 'Duration'}: ${duration} min`,

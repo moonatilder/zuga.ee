@@ -55,6 +55,7 @@ export const pagesSchema = z.object({
   duration: z.union([z.number().positive(), z.string()]).optional(),
   age_recommendation: z.string().optional(),
   collaboration: z.union([z.string(), z.array(z.string())]).optional(),
+  card_note: z.string().optional(), // Lisarida lavastuste nimekirjas pealkirja all
   related_exhibition: z.string().optional(),
   credits: z.record(z.union([z.string(), z.array(z.string())])).optional(),
   awards: z.array(z.string()).optional(),
