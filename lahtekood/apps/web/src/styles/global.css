@@ -86,7 +86,7 @@
   .contact { background: #000; color: #fff; }
   .contact .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 64px; }
   .contact h1 { display: none; }
-  .contact .big, .contact .text p { font-size: clamp(20px, 2.4vw, 32px); font-weight: 900; }
+  .contact .text p { font-size: clamp(20px, 2.4vw, 32px); font-weight: 900; }
   .contact a { text-decoration: underline; text-underline-offset: 6px; }
   .contact a:hover { color: var(--color-accent); }
 
