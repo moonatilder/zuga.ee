@@ -7,6 +7,7 @@ category: etendused
 status: published
 page_type: performance
 hero_image: /images/etendused-suhkrukate-hero.jpg
+duration: "approx. 60"
 card_note: In collaboration with the University of Tartu Viljandi Culture Academy
 translated:
   - language: et

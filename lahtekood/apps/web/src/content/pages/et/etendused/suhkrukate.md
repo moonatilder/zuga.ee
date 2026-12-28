@@ -7,6 +7,7 @@ category: etendused
 status: published
 page_type: performance
 hero_image: /images/etendused-suhkrukate-hero.jpg
+duration: "u 60"
 card_note: Koostöö TÜ Viljandi Kultuuriakadeemiaga
 translated:
   - language: en
