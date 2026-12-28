@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zuga demoleht</title>
+<meta name="description" content="Zuga.ee demoleht. Päris sisu lisandub peagi.">
+<meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc93c'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23123c69' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--sky:light-dark(#ffc93c,#0f2f55);--on-sky:light-dark(#0d2f55,#fff);
+--sea:#123c69;--bg:light-dark(#fff,#0b2340);--ink:light-dark(#0d2f55,#eaf2fb);--line:light-dark(#0d2f5533,#ffffff33);--red:#d9342b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Gabarito,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+header{background:var(--sky);color:var(--on-sky)}
+nav{display:flex;align-items:center;gap:8px 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+nav a:first-child{margin-right:auto;font-size:26px;font-weight:800;text-decoration:none}
+.hero{padding-block:clamp(24px,5vw,64px) 28px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;font-weight:800;max-width:14ch;text-wrap:balance}
+.hero p{font-size:20px;max-width:44ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:0 24px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#b92820}
+header svg{display:block;width:100%;height:clamp(230px,34vw,460px)}
+section{padding-block:clamp(48px,7vw,96px)}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:800;text-wrap:balance}
+.rows{margin-top:32px;border-top:2px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 32px;padding-block:24px;border-bottom:2px solid var(--line)}
+h3{font-size:24px;line-height:1.2;font-weight:700}
+.rows p{max-width:60ch}
+.end{background:var(--sea);color:#fff}
+.end p{font-size:20px;max-width:50ch;margin-top:14px}
+footer{background:var(--sea);color:#fff;padding-bottom:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:600px){.rows div{grid-template-columns:minmax(0,1fr)}nav{column-gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="in" aria-label="Põhimenüü"><a href="#">zuga</a><a href="#sisu">Sisu</a><a href="#seis">Lehe seis</a></nav>
+  <div class="in hero">
+    <h1>Zuga uus koduleht on teel</h1>
+    <p>See on demoleht. Kujundus on paigas, päris tekstid ja pildid tulevad järgmisena.</p>
+    <a class="btn" href="#sisu">Vaata, mis siia tuleb</a>
+  </div>
+  <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Päikesetõus mere kohal: tuletorn, purjekas ja rändrahnud">
+    <defs>
+      <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f8fc4"/><stop offset="1" stop-color="#123c69"/></linearGradient>
+      <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a3d"/><stop offset="1" stop-color="#f0503a"/></linearGradient>
+      <clipPath id="t"><path d="M978 120h64l20 220H958z"/></clipPath>
+    </defs>
+    <circle cx="640" cy="225" r="150" fill="url(#s)"/>
+    <path d="M0 215q130-34 270-14t250 24H0zM1440 190q-170-20-300 8t-250 27h550z" fill="#4c7fa6"/>
+    <path d="M0 225h1440v235H0z" fill="url(#w)"/>
+    <path d="M520 244h240M556 266h168M590 290h100M614 314h52" stroke="#ff9b5c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M438 96v150l-78 0q50-60 78-150z" fill="#fff"/><path d="M448 122v124h52q-14-70-52-124z" fill="#d6e6f2"/>
+    <path d="M346 254h166q-14 30-42 30h-92q-22 0-32-30z" fill="#d9342b"/><path d="M430 284h40q28 0 42-30h-50q-8 22-32 30z" fill="#a8241e"/>
+    <path d="M800 350q90-52 210-46t430-44v200H760q0-70 40-110z" fill="#2c5f4f"/>
+    <path d="M860 392q160-50 300-40t280-46v154H820q0-46 40-68z" fill="#1f4a3f"/>
+    <g clip-path="url(#t)"><path d="M950 110h120v240H950z" fill="#fff"/><path d="M950 168h120v48H950zM950 264h120v48H950z" fill="#d9342b"/><path d="M1016 110h60v240h-46z" fill="#0d2f55" opacity=".2"/></g>
+    <path d="M966 108h88v14h-88z" fill="#0d2f55"/><path d="M984 66h52v42h-52z" fill="#ffe9a3"/><path d="M1009 66v42" stroke="#0d2f55" stroke-width="4"/><path d="M976 66q34-46 68 0z" fill="#d9342b"/>
+    <path d="M1088 330v-52l46-32 46 32v50z" fill="#ffe3b0"/><path d="M1134 246l46 32v50l-46 2z" fill="#e0b777"/><path d="M1078 284l56-44 56 44-8 8-48-36-48 36z" fill="#0d2f55"/><path d="M1102 290h18v22h-18z" fill="#0d2f55"/>
+    <path d="M90 460q-4-74 66-84 82-8 104 84z" fill="#7d8ea0"/><path d="M176 377q66 6 84 83h-62q10-50-22-83z" fill="#55677b"/>
+    <path d="M236 460q6-42 50-42 40 2 50 42z" fill="#93a3b3"/><path d="M296 419q32 6 40 41h-34q6-24-6-41z" fill="#66788b"/>
+  </svg>
+</header>
+<main>
+  <section id="sisu"><div class="in">
+    <h2>Kolm kohta, mis ootavad sinu sisu</h2>
+    <div class="rows">
+      <div><h3>Kes me oleme</h3><p>Paar lauset sellest, millega Zuga tegeleb ja kellele see mõeldud on.</p></div>
+      <div><h3>Mida pakume</h3><p>Teenused, tooted või tööd koos piltide ja hindadega.</p></div>
+      <div><h3>Kuidas ühendust võtta</h3><p>E-post, telefon, aadress ja lahtiolekuajad.</p></div>
+    </div>
+  </div></section>
+  <section class="end" id="seis"><div class="in">
+    <h2>Praegu on see demo</h2>
+    <p>Siin ei ole veel päris kontakte ega pakkumisi. Kui sisu on olemas, saab selle lehe otse päris koduleheks muuta.</p>
+  </div></section>
+</main>
+<footer><div class="in"><span>zuga.ee demoleht</span><a href="#">Tagasi üles</a></div></footer>
+</body>
+</html>
