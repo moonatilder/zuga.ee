@@ -5,6 +5,7 @@
  */
 import { getCollection } from 'astro:content';
 import VenueInfo from './VenueInfo.astro';
+import { today } from '../utils/events';
 import extra from '../data/arhiiv.json';
 import { pageUrl, premiereDate, premiereLabel, premiereOrder } from '../utils/pages';
 
@@ -20,7 +21,7 @@ const items = [
       sort: premiereOrder(p), year: date.slice(0, 4), title: p.data.title, text: /photo gallery$/.test(p.data.description ?? '') ? undefined : p.data.description, href: pageUrl(p),
       image: p.data.hero_image, date: date.length > 4 ? premiereLabel(p) : undefined, venue_id: p.data.premiere?.venue_id, venue: p.data.venue,
     };
-  }).filter(i => i.year),
+  }).filter(i => i.year && i.sort <= today()), // tulevased esietendused arhiivi ei kuulu
   ...extra.map(e => ({
     sort: `${e.year}-13`, year: e.year, title: e.title[language], text: e.text[language], venue_id: undefined, venue: undefined,
     href: undefined, image: undefined, date: undefined,
