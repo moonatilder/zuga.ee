@@ -14,15 +14,12 @@ duration: 60
 translated:
   - language: et
     slug: suur-teadmatus
-hero_image: /images/etendused-suur-teadmatus-hero.jpg
+hero_image: /images/etendused-suur-teadmatus-3.jpg
 gallery:
   - url: /images/etendused-suur-teadmatus-1.jpg
     width: 2048
     description: From performance "The Great Unknown"
   - url: /images/etendused-suur-teadmatus-2.jpg
-    width: 2048
-    description: From performance "The Great Unknown"
-  - url: /images/etendused-suur-teadmatus-3.jpg
     width: 2048
     description: From performance "The Great Unknown"
   - url: /images/etendused-suur-teadmatus-4.jpg
@@ -32,6 +29,30 @@ gallery:
     width: 2048
     description: From performance "The Great Unknown"
   - url: /images/etendused-suur-teadmatus-6.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-7.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-8.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-9.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-10.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-11.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-12.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-13.jpg
+    width: 2048
+    description: From performance "The Great Unknown"
+  - url: /images/etendused-suur-teadmatus-14.jpg
     width: 2048
     description: From performance "The Great Unknown"
   - url: /images/etendused-suur-teadmatus-postimees.jpg
