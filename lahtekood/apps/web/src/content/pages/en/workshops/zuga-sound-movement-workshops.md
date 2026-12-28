@@ -79,7 +79,7 @@ The sound movement workshop "Solo Journey Outdoors" is a movement journey outdoo
 
 The workshop can take place around your own home or wherever you happen to be. The weather is nice, you put on headphones and go where your feet take you. You can walk calmly, you can take on speed challenges. If you want to do something longer, pause the audio in between and play it again later so you can follow the guidelines.
 
-**Tiina Mölder** is a freelance dance artist, founding member of Zuga United Dancers, who works with movement in its various forms, which are all different branches of the same tree: dances, is a choreographer, creates movement settings for drama performances, teaches, collaborates with other directors and (dance) artists. Tiina is one of Zuga United Dancers and authors of Zuga performances. Since 2014, she has created and performed dance performances for children and adults together with other Zuga United Dancers: "Zuga zuug zuh-zuh-zuh", "Võluvärk", "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
+**Tiina Mölder** is a freelance dance artist, founding member of United Dancers of Zuga, who works with movement in its various forms, which are all different branches of the same tree: dances, is a choreographer, creates movement settings for drama performances, teaches, collaborates with other directors and (dance) artists. Tiina is one of the United Dancers of Zuga and authors of Zuga performances. Since 2014, she has created and performed dance performances for children and adults together with other United Dancers of Zuga: "Zuga zuug zuh-zuh-zuh", "Võluvärk", "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
 
 ---
 
@@ -91,7 +91,7 @@ The sound movement workshop "Space Moves" is for people of all ages who love to 
 
 "Space Moves" takes us on a discovery journey into the world of lines and angles both within ourselves and in space. You can measure yourself and your closet, find sharp corners and straight lines in your body, bend yourself into an armchair and grow into a potted flower. Create a shared sculpture of straight and curved lines and melt into the floor like summer ice cream. The authors of the music playing in the workshop are J. S. Bach and Estonian composer Tatjana Kozlova-Johannes.
 
-**Kärt Tõnisson** is a freelance dancer, choreographer, dance teacher, and creative movement trainer. Kärt spends most of her working time moving together with children at Rocca al Mare Veskimöldre Kindergarten and Püha Johannese School, but has also danced in an old barn in Kuusalu on dirt and on the cobblestones of Town Hall Square, on dance theater stages in New York, Moscow, Berlin, and other European cities. In recent years, she has been a co-creator and mover in Zuga United Dancers' performances "Võluvärk", "meeleKolu", "Tempo", and "2+2=22".
+**Kärt Tõnisson** is a freelance dancer, choreographer, dance teacher, and creative movement trainer. Kärt spends most of her working time moving together with children at Rocca al Mare Veskimöldre Kindergarten and Püha Johannese School, but has also danced in an old barn in Kuusalu on dirt and on the cobblestones of Town Hall Square, on dance theater stages in New York, Moscow, Berlin, and other European cities. In recent years, she has been a co-creator and mover in United Dancers of Zuga's performances "Võluvärk", "meeleKolu", "Tempo", and "2+2=22".
 
 ---
 
@@ -103,7 +103,7 @@ The sound movement workshop "In Imagination and Space" is suitable for children 
 
 The workshop begins with standing alone and concentrating, then we discover our body and its movement possibilities with the help of imagination, journey through space, meet, and move together with others.
 
-**Ajjar Ausma** graduated from Viljandi Culture Academy as a choreographer-dance teacher in 2003. In 2009, he founded the theater Cabaret Rhizome with friends. He worked there as an actor and co-author until 2018. Ajjar has participated as a director, performer, and co-author in various performances for young people and adults. He has conducted physical theater, contact improvisation, improvisation, and dance workshops in Estonia and elsewhere. Since 2012, Ajjar has been a movement teacher at Vanalinna Hariduskolleegium for children with special needs. Since 2014, he has created and performed dance performances for children and adults together with other Zuga United Dancers: "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
+**Ajjar Ausma** graduated from Viljandi Culture Academy as a choreographer-dance teacher in 2003. In 2009, he founded the theater Cabaret Rhizome with friends. He worked there as an actor and co-author until 2018. Ajjar has participated as a director, performer, and co-author in various performances for young people and adults. He has conducted physical theater, contact improvisation, improvisation, and dance workshops in Estonia and elsewhere. Since 2012, Ajjar has been a movement teacher at Vanalinna Hariduskolleegium for children with special needs. Since 2014, he has created and performed dance performances for children and adults together with other United Dancers of Zuga: "Käik", "Meelekolu", "Tempo", "Müra", "2+2=22".
 
 ---
 

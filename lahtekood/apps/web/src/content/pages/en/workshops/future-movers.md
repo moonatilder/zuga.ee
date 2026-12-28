@@ -2,7 +2,7 @@
 title: Future Movers
 slug: future-movers
 language: en
-description: Kumu and Zuga United Dancers collaboration educational visit
+description: Kumu and United Dancers of Zuga collaboration educational visit
 type: detail
 category: workshopid
 status: published
@@ -28,13 +28,13 @@ videos:
 
 **Kumu and Independent Dance Stage collaboration educational visit**
 
-Kumu and Independent Dance Stage invited senior kindergarten children and grades 1-6 students to the exhibition "[Jeremy Shaw. Phase Shifting Index](https://kunstimuuseum.ekm.ee/syndmus/jeremy-shaw-phase-shifting-index/)". The educational visit created in collaboration between Kumu and Zuga United Dancers consisted of a physically engaging exhibition experience and a creative movement workshop.
+Kumu and Independent Dance Stage invited senior kindergarten children and grades 1-6 students to the exhibition "[Jeremy Shaw. Phase Shifting Index](https://kunstimuuseum.ekm.ee/syndmus/jeremy-shaw-phase-shifting-index/)". The educational visit created in collaboration between Kumu and United Dancers of Zuga consisted of a physically engaging exhibition experience and a creative movement workshop.
 
 ### The Educational Visit
 
 Participants traveled with Kumu's education curator into the distant future in the exhibition to meet 22nd century people. There they became researchers who observed and reflected on the body language communication of future humans. They noticed their similarities and differences – in appearance, movement, and emotions. Playfully discovering the space in which the artwork is located and the spaces within the artwork. After visiting the exhibition, discussion followed about what the worldview of these people might be and what story or feeling they might convey to us through dance.
 
-Since dance movement and physical experience were recurring elements in the exhibition, movements were captured from the work and taken to continue working with them in the workshop, led by members of Zuga United Dancers. There, the body was also used as a tool, exploring movement with sounds, expressing emotions with the body, and conveying messages.
+Since dance movement and physical experience were recurring elements in the exhibition, movements were captured from the work and taken to continue working with them in the workshop, led by members of United Dancers of Zuga. There, the body was also used as a tool, exploring movement with sounds, expressing emotions with the body, and conveying messages.
 
 Through imagination, many creative movement exercises were tried out – both individually and in group work, thereby developing physical awareness, inner concentration, and consideration for others.
 
@@ -81,6 +81,6 @@ Contemporary art, space, narrative, dance, body, emotions, technology's impact o
 
 **Partners:**
 
-- [Zuga United Dancers](https://www.zuga.ee/)
+- [United Dancers of Zuga](https://www.zuga.ee/)
 - [Independent Dance Stage](https://stl.ee/)
 - [Kumu Art Museum](https://kumu.ekm.ee/)

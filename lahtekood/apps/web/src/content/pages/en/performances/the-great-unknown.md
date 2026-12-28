@@ -58,7 +58,7 @@ premiere:
 
 ## Dance Performance "The Great Unknown"
 
-**Zuga United Dancers**
+**United Dancers of Zuga**
 
 Often the stories in our lives are serious or even deadly solemn, final! Live carefully, walk along the string, do not get cold, you will get sick and an icicle will fall on your head, you will break your neck and find your end. But what if that end isn't the end? If all this has no sad ending? Just as the starry sky seems endless, enchanting and endless to us. What if all those who say that we are going to a better place, where green and moist meadows are awaiting, are right?
 
@@ -70,7 +70,7 @@ There is no point in making a face that we know everything, that everything is c
 
 Long live the great unknown, may our future be deep, beautiful, and all-encompassing. Let it be. What may come, may come.
 
-"The Great Unknown" is a physical contemplation by Zuga United Dancers about letting go, sending someone off, and rituals that cleanse and prepare us for meeting with a new space and a new world.
+"The Great Unknown" is a physical contemplation by United Dancers of Zuga about letting go, sending someone off, and rituals that cleanse and prepare us for meeting with a new space and a new world.
 
 ### Creative Team
 
@@ -90,14 +90,14 @@ The production was supported by the Estonian Cultural Endowment.
 
 ### Reviews and Coverage
 
-- [Postimees – "Zuga United Dancers' new production talks about the great unknown"](https://kultuur.postimees.ee/7445424/zuga-uhendatud-tantsijate-uuslavastus-raagib-suurest-teadmatusest) (February 3, 2022)
+- [Postimees – "United Dancers of Zuga's new production talks about the great unknown"](https://kultuur.postimees.ee/7445424/zuga-uhendatud-tantsijate-uuslavastus-raagib-suurest-teadmatusest) (February 3, 2022)
 - [Vikerraadio – Guest Päär Pärenson](https://vikerraadio.err.ee/1608487142/andres-oja-kulas-on-paar-parenson) (February 16, 2022)
 - [Sirp – Tambet Kaugema: "Flyby – Päär Pärenson, Zuga united dancer"](https://sirp.ee/s1-artiklid/teater/pealelend-paar-parenson-zuga-uhendatud-tantsija/) (February 18, 2022)
 - [ERR – "Zuga dancers bring to stage a piece for adults 'The Great Unknown'"](https://kultuur.err.ee/1608526235/zuga-tantsijad-toovad-lavale-taiskasvanutele-moeldud-tuki-suur-teadmatus) (March 9, 2022)
 - [EPL – Kärt Kelder: "We are in the great unknown together"](https://epl.delfi.ee/artikkel/96127001/oleme-suures-teadmatuses-koos) (March 10, 2022)
 - [Music Magazine – Aet Kubits: "Lauri-Dag Tüür – on development, design music and 'The Great Unknown'"](https://www.ajakirimuusika.ee/single-post/lauri-dag-t%C3%BC%C3%BCr-kujunemisest-kujundusmuusikast-ja-suurest-teadmatusest) (March 11, 2022)
 - [Classical Radio – Theatre Magic: Interview with Tiina Mölder and Andri Luup](https://klassikaraadio.err.ee/1608513917/teatrimaagia-12-martsil-uuslavastused-armastusest-ja-inimeseks-olemisest/541cab241076c932229324bf44ab4013) (March 12, 2022)
-- [ETV "OP" – Zuga United Dancers' "The Great Unknown"](https://etv.err.ee/1608527743/op) (March 24, 2022)
+- [ETV "OP" – United Dancers of Zuga's "The Great Unknown"](https://etv.err.ee/1608527743/op) (March 24, 2022)
 - [Sirp – Kaja Kann: "Zuga's Great Knowledge. For Children."](https://sirp.ee/s1-artiklid/teater/zuga-suur-teadmine-lastele/) (March 25, 2022)
 - [Kes-Kus – Marie Pullerits: "How to meet the new and unknown space. Interview with Andri Luup"](http://kes-kus.ee/kuidas-kohtuda-uue-ja-tundmatu-ruumiga/) (March 29, 2022)
 - [Postimees – Ilona Vapper: "Everything disappears, disappears everything"](https://kultuur.postimees.ee/7492660/koik-kaob-kaob-koik) (April 4, 2022)

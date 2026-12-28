@@ -57,7 +57,7 @@ According to the artistic director of the Estonian Youth Theatre, Mirko Rajas, "
 
 ## Creative Team
 
-- **Authors and Directors:** Zuga United Dancers – Ajjar Ausma, Helen Reitsnik, Kärt Tõnisson, Päär Pärenson, Tiina Mölder
+- **Authors and Directors:** United Dancers of Zuga – Ajjar Ausma, Helen Reitsnik, Kärt Tõnisson, Päär Pärenson, Tiina Mölder
 - **Dramaturg:** Piret Jaaks
 - **Set Designer:** Illimar Vihmar
 - **Composer:** Lauri-Dag Tüür
@@ -65,7 +65,7 @@ According to the artistic director of the Estonian Youth Theatre, Mirko Rajas, "
 
 ## Performers
 
-Performed and danced by Zuga United Dancers and Estonian Youth Theatre actors Jevgeni Moissejenko, Kaisa Selde, Laura Kukk, Mait Joorits, and Maria Ehrenberg.
+Performed and danced by United Dancers of Zuga and Estonian Youth Theatre actors Jevgeni Moissejenko, Kaisa Selde, Laura Kukk, Mait Joorits, and Maria Ehrenberg.
 
 ### Reviews and Coverage
 
