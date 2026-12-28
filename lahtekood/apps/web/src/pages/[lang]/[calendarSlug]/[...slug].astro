@@ -135,7 +135,7 @@ const alternateUrl = altSubSlug ? `/${altLang}/${altCalendarSlug}/${altSubSlug}`
   ogImage={pageData.data.hero_image}
   alternateUrl={alternateUrl}
 >
-  <PageHero title={pageData.data.title} subtitle={pageData.data.description} />
+  <PageHero title={pageData.data.title} subtitle={isUpcoming ? undefined : pageData.data.description} />
 
   {!isPast && (
     <section class="wrap" data-upcoming>
