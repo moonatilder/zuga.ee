@@ -1,7 +1,7 @@
 ---
 /**
- * Nöörmenüü: logo allkirja joon jookseb üle päise ja menüüsõnad tantsivad sellel.
- * Hiir paneb nööri võnkuma, pall veereb valitud sõna juurde.
+ * Nöörmenüü: logo allkirja joon jookseb üle päise ja menüüsõnad seisavad sellel.
+ * Joon ise ei liigu; pall veereb joone all valitud sõna alla.
  * Ilma JavaScriptita on see tavaline rida linke.
  */
 import { menuItems } from '../utils/menu';
@@ -31,77 +31,51 @@ const items = menuItems(language, Astro.url.pathname);
   const links = [...rope.querySelectorAll('a')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const N = 90;          // nööri lõikude arv
   const START = 52;      // kõrgus, kus logo joon lõpeb
   const R = 11;          // palli raadius
-  const offset = new Float32Array(N + 1);   // hälve puhkeasendist
-  const speed = new Float32Array(N + 1);
-  let width = 0;
-  let letters: { el: HTMLElement; x: number }[] = [];
   let ballX = 0;
   let target = 0;
   let frame = 0;
 
-  // Puhkeasend: logo joonest välja kasvav rahulik laine
-  const rest = (x: number) => {
+  // Logo joonest välja kasvav rahulik laine
+  const at = (x: number) => {
     const t = 1 - Math.exp(-((x / 130) ** 2));
     return START + t * (12 + 11 * Math.sin(x / 112 - 0.9));
   };
-  const at = (x: number) => {
-    const p = Math.max(0, Math.min(N, (x / width) * N));
-    const i = Math.min(N - 1, Math.floor(p));
-    return rest(x) + offset[i] + (offset[i + 1] - offset[i]) * (p - i);
-  };
   const angle = (x: number) => Math.atan2(at(x + 5) - at(x - 5), 10);
-  const push = (x: number, force: number, spread = 3) => {
-    const c = (x / width) * N;
-    for (let i = 1; i <= N; i++) speed[i] += force * Math.exp(-(((i - c) / spread) ** 2));
-  };
-  const spot = (a?: Element) => (a ? (a as HTMLElement).offsetLeft - R - 7 : R + 6);
+  const spot = (a?: HTMLElement) => (a ? a.offsetLeft + a.offsetWidth / 2 : R + 6);
   const home = () => spot(links.find(a => a.hasAttribute('aria-current')));
 
-  function draw() {
+  function drawBall() {
+    const a = angle(ballX);
+    const gap = R + 2.5;   // palli keskpunkt joonest allpool
+    ball.style.transform = `translate(${ballX - R - Math.sin(a) * gap}px, ${at(ballX) - R + Math.cos(a) * gap}px) rotate(${-ballX / R}rad)`;
+  }
+  function step() {
+    const roll = (target - ballX) * 0.11;
+    ballX = Math.abs(roll) > 0.03 ? ballX + roll : target;
+    drawBall();
+    frame = ballX === target ? 0 : requestAnimationFrame(step);
+  }
+  function rollTo(x: number) {
+    target = x;
+    if (still.matches) { ballX = x; drawBall(); }
+    else if (!frame) frame = requestAnimationFrame(step);
+  }
+
+  function measure() {
+    const width = rope.clientWidth;
+    if (!width) return;
+    svg.setAttribute('viewBox', `0 0 ${width} ${rope.clientHeight}`);
     let d = '';
     for (let x = 0; x <= width + 6; x += 6) d += `${x ? 'L' : 'M'}${x} ${at(x).toFixed(1)}`;
     path.setAttribute('d', d);
-    for (const { el, x } of letters) {
+    for (const a of links) for (const el of a.querySelectorAll('span')) {
+      const x = a.offsetLeft + el.offsetLeft + el.offsetWidth / 2;
       el.style.transform = `translateY(${(at(x) - 7).toFixed(1)}px) rotate(${angle(x).toFixed(3)}rad)`;
     }
-    const a = angle(ballX);
-    ball.style.transform = `translate(${ballX - R + Math.sin(a) * R}px, ${at(ballX) - R - Math.cos(a) * (R + 1)}px) rotate(${ballX / R}rad)`;
-  }
-
-  function step() {
-    let energy = 0;
-    for (let k = 0; k < 2; k++) {
-      for (let i = 1; i <= N; i++) {
-        const right = i < N ? offset[i + 1] : offset[i];
-        speed[i] = (speed[i] + 0.22 * (offset[i - 1] + right - 2 * offset[i]) - 0.004 * offset[i]) * 0.982;
-      }
-      for (let i = 1; i <= N; i++) {
-        offset[i] = Math.max(-24, Math.min(24, offset[i] + speed[i]));
-        energy += Math.abs(speed[i]) + Math.abs(offset[i]) * 0.05;
-      }
-    }
-    const roll = (target - ballX) * 0.075;
-    ballX += roll;
-    if (Math.abs(roll) > 0.6) push(ballX, 0.05, 2);   // pall vajutab nööri veeredes alla
-    draw();
-    frame = energy > 0.6 || Math.abs(roll) > 0.05 ? requestAnimationFrame(step) : 0;
-  }
-  const wake = () => {
-    if (still.matches) { ballX = target; draw(); }
-    else if (!frame) frame = requestAnimationFrame(step);
-  };
-
-  function measure() {
-    width = rope.clientWidth;
-    if (!width) return;
-    svg.setAttribute('viewBox', `0 0 ${width} ${rope.clientHeight}`);
-    letters = links.flatMap(a =>
-      [...a.querySelectorAll('span')].map(el => ({ el, x: a.offsetLeft + el.offsetLeft + el.offsetWidth / 2 })));
     target = ballX = home();
-    draw();
+    drawBall();
   }
 
   rope.classList.add('live');
@@ -110,32 +84,9 @@ const items = menuItems(language, Astro.url.pathname);
   new ResizeObserver(measure).observe(rope);
 
   links.forEach(a => {
-    const go = () => { target = spot(a); if (!still.matches) push(a.offsetLeft + a.offsetWidth / 2, -1.1, 4); wake(); };
-    a.addEventListener('pointerenter', go);
-    a.addEventListener('focus', go);
+    a.addEventListener('pointerenter', () => rollTo(spot(a)));
+    a.addEventListener('focus', () => rollTo(spot(a)));
   });
-  rope.addEventListener('pointerleave', () => { target = home(); wake(); });
-  rope.addEventListener('focusout', e => { if (!rope.contains(e.relatedTarget as Node)) { target = home(); wake(); } });
-
-  // Hiir tõmbab nööri kaasa, kerimine raputab seda kergelt
-  let lastY: number | null = null;
-  rope.addEventListener('pointermove', e => {
-    if (still.matches) return;
-    const box = rope.getBoundingClientRect();
-    if (lastY !== null) push(e.clientX - box.left, Math.max(-1.6, Math.min(1.6, (e.clientY - lastY) * 0.16)));
-    lastY = e.clientY;
-    wake();
-  });
-  rope.addEventListener('pointerleave', () => { lastY = null; });
-  let lastScroll = scrollY;
-  addEventListener('scroll', () => {
-    const d = Math.max(-40, Math.min(40, scrollY - lastScroll));
-    lastScroll = scrollY;
-    if (still.matches || !width) return;
-    push(width * 0.7, d * -0.012, 14);
-    wake();
-  }, { passive: true });
-
-  // Avamisel näpitakse nööri korra
-  if (!still.matches) setTimeout(() => { if (width) { push(width * 0.3, 2.2, 5); wake(); } }, 350);
+  rope.addEventListener('pointerleave', () => rollTo(home()));
+  rope.addEventListener('focusout', e => { if (!rope.contains(e.relatedTarget as Node)) rollTo(home()); });
 </script>
