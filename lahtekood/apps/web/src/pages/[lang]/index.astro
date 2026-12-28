@@ -19,7 +19,7 @@ const pages = await getCollection('pages', ({ data }) => data.status === 'publis
 const [about] = await getCollection('pages', ({ data }) => data.type === 'section' && data.category === 'about' && data.language === language);
 const { Content } = await about.render();
 const events = pages.filter(p => ['etendused', 'workshopid'].includes(p.data.category));
-const next = upcoming(events).slice(0, 6);
+const next = upcoming(events).slice(0, 10);
 const recent = past(events).slice(0, 5);
 const aboutPages = pages.filter(p => ['about', 'gallery'].includes(p.data.category) && !p.id.includes('zuga-toeoed-ja-etendused'));
 const calendar = et ? '/et/kalender/tulemas' : '/en/calendar/upcoming';
