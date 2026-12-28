@@ -11,6 +11,6 @@ page_type: landing
 
 # Contact
 
-molder.tiina@gmail.ee\
+molder.tiina@gmail.com\
 pille@stl.ee\
 helen@stunts.ee
