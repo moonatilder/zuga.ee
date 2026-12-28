@@ -7,7 +7,8 @@ import VideoEmbed from '../../../components/VideoEmbed.astro';
 import AudioEmbed from '../../../components/AudioEmbed.astro';
 import Archive from '../../../components/Archive.astro';
 import EventList from '../../../components/EventList.astro';
-import { formatDate, past, upcoming } from '../../../utils/events';
+import { past, upcoming } from '../../../utils/events';
+import { premiereLabel } from '../../../utils/pages';
 import { getCategoryUrl } from '../../../utils/routes';
 import { getVenue, getVenueName } from '../../../utils/venues';
 
@@ -74,7 +75,7 @@ const facts = [
   [et ? 'Lavastajad' : 'Directors', list(credits?.directors)],
   [et ? 'Kestus' : 'Duration', duration && `${duration} min`],
   [et ? 'Vanus' : 'Age', age],
-  [et ? 'Esietendus' : 'Premiere', premiere && formatDate(premiere.date)],
+  [et ? 'Esietendus' : 'Premiere', premiereLabel(page)],
   [et ? 'Koht' : 'Venue', premiere?.venue_id ? getVenueName(premiere.venue_id, page.data.language as 'et' | 'en') : venue],
 ].filter(([, value]) => value);
 const next = upcoming([page]);

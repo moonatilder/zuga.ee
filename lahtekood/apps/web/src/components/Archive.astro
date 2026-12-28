@@ -6,8 +6,7 @@
 import { getCollection } from 'astro:content';
 import VenueInfo from './VenueInfo.astro';
 import extra from '../data/arhiiv.json';
-import { formatDate } from '../utils/events';
-import { pageUrl, premiereDate } from '../utils/pages';
+import { pageUrl, premiereDate, premiereLabel, premiereOrder } from '../utils/pages';
 
 interface Props { language: 'et' | 'en' }
 const { language } = Astro.props;
@@ -18,12 +17,12 @@ const items = [
   ...pages.map(p => {
     const date = premiereDate(p);
     return {
-      sort: date, year: date.slice(0, 4), title: p.data.title, text: /photo gallery$/.test(p.data.description ?? '') ? undefined : p.data.description, href: pageUrl(p),
-      image: p.data.hero_image, date: p.data.premiere?.date, venue_id: p.data.premiere?.venue_id,
+      sort: premiereOrder(p), year: date.slice(0, 4), title: p.data.title, text: /photo gallery$/.test(p.data.description ?? '') ? undefined : p.data.description, href: pageUrl(p),
+      image: p.data.hero_image, date: date.length > 4 ? premiereLabel(p) : undefined, venue_id: p.data.premiere?.venue_id, venue: p.data.venue,
     };
   }).filter(i => i.year),
   ...extra.map(e => ({
-    sort: e.year, year: e.year, title: e.title[language], text: e.text[language], venue_id: e.venue_id,
+    sort: `${e.year}-13`, year: e.year, title: e.title[language], text: e.text[language], venue_id: undefined, venue: undefined,
     href: undefined, image: undefined, date: undefined,
   })),
 ].sort((a, b) => a.sort.localeCompare(b.sort));
@@ -35,9 +34,9 @@ const items = [
       <div>
         <h2>{i.href ? <a href={i.href}>{i.title}</a> : i.title}</h2>
         {i.text && <p>{i.text}</p>}
-        {(i.date || i.venue_id) && (
+        {(i.date || i.venue_id || i.venue) && (
           <p class="meta">
-            {i.date && formatDate(i.date)}{i.date && i.venue_id && ', '}{i.venue_id && <VenueInfo venueId={i.venue_id} language={language} />}
+            {i.date}{i.date && (i.venue_id || i.venue) && ', '}{i.venue_id ? <VenueInfo venueId={i.venue_id} language={language} /> : i.venue}
           </p>
         )}
       </div>

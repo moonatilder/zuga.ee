@@ -14,7 +14,20 @@ const meta = (premiere: string, { age_recommendation: age, duration }: any) => [
   age && `${et ? 'Vanus' : 'Age'}: ${age}`,
   duration && `${et ? 'Kestus' : 'Duration'}: ${duration} min`,
 ].filter(Boolean);
+// Pildita (varased) lavastused tulevad kaartide järele loeteluna
+const rows = pages.filter(p => !p.data.hero_image);
 ---
 <div class="cards">
-  {pages.map(page => <ContentCard title={page.data.title} href={pageUrl(page)} image={page.data.hero_image} meta={meta(premiereDate(page), page.data)} />)}
+  {pages.filter(p => p.data.hero_image).map(page => <ContentCard title={page.data.title} href={pageUrl(page)} image={page.data.hero_image} meta={meta(premiereDate(page), page.data)} />)}
 </div>
+{rows.length > 0 && (
+  <ol class="early">
+    {rows.map(page => (
+      <li>
+        <span>{premiereDate(page).slice(0, 4)}</span>
+        <a href={pageUrl(page)}>{page.data.title}</a>
+        <p>{page.data.description}</p>
+      </li>
+    ))}
+  </ol>
+)}
