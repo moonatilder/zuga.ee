@@ -10,7 +10,7 @@ export function menuItems(language: 'et' | 'en', pathname: string) {
   });
   return [
     item(et ? 'Kava' : 'Calendar', `${section('kalender')}/${et ? 'tulemas' : 'upcoming'}`, section('kalender')),
-    item(et ? 'Etendused' : 'Performances', section('etendused'), section('etendused')),
+    item(et ? 'Lavastused' : 'Performances', section('etendused'), section('etendused')),
     item(et ? 'Töötoad' : 'Workshops', section('workshopid'), section('workshopid')),
     item(et ? 'Meist' : 'About', `${base}#meist`, section('about')),
     item(et ? 'Kontakt' : 'Contact', '#kontakt'),

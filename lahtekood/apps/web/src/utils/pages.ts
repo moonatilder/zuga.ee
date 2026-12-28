@@ -6,7 +6,10 @@ export function pageUrl(page: any): string {
   return `/${page.data.language}/${getCategoryUrl(page.data.category, page.data.language)}/${name}`;
 }
 
+/** Esietenduse kuupäev või, kui täpset päeva ei tea, ainult aasta. */
+export const premiereDate = (page: any): string => page.data.premiere?.date ?? String(page.data.premiere_date ?? '');
+
 /** Uuemad esietendused ees, kuupäevata lehed lõpus. */
 export const byPremiere = (a: any, b: any) =>
-  (b.data.premiere?.date ?? '').localeCompare(a.data.premiere?.date ?? '') ||
+  premiereDate(b).localeCompare(premiereDate(a)) ||
   a.data.title.localeCompare(b.data.title);

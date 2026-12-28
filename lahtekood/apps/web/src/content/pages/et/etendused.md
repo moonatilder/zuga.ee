@@ -1,8 +1,8 @@
 ---
-title: Etendused
+title: Lavastused
 slug: etendused
 language: et
-description: Zuga etendused
+description: Zuga lavastused
 type: section
 category: etendused
 order: 10
@@ -11,6 +11,6 @@ status: published
 page_type: landing
 ---
 
-## Etendused
+## Lavastused
 
-Zuga etendused pakuvad elamusi nii suurtele kui ka noorele publikule.
+Zuga lavastused pakuvad elamusi nii suurtele kui ka noorele publikule.
