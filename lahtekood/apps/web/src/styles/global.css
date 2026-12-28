@@ -80,7 +80,7 @@
 
   .about { background: var(--color-accent); }
   .about .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px 56px; }
-  .about .text { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; max-width: 40em; }
+  .about .text { font: 400 clamp(17px, 1.6vw, 21px)/1.5 var(--font-type); max-width: 40em; }
   .about .text h1, .about .text h2 { display: none; }
   .about ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
   .contact { background: #000; color: #fff; }
