@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import Navigation from '../components/Navigation.astro';
-import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import RopeMenu from '../components/RopeMenu.astro';
+import { menuItems } from '../utils/menu';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -24,7 +24,8 @@ const defaultOgImage = `${siteUrl}/og-image.jpg`;
 
 const et = language === 'et';
 const homeLabel = et ? 'Zuga Ühendatud Tantsijad, avaleht' : 'United Dancers of ZUGA, home';
-const calendarUrl = et ? '/et/kalender/tulemas' : '/en/calendar/upcoming';
+const langHref = alternateUrl ?? (et ? '/en/' : '/et/');
+const items = menuItems(language as 'et' | 'en', Astro.url.pathname);
 
 // Kontaktiandmed tulevad lehelt content/pages/<keel>/kontakt
 const [contactPage] = await getCollection('pages', ({ data }) => data.category === 'contact' && data.language === language);
@@ -90,21 +91,17 @@ const organizationJsonLd = JSON.stringify({
   <body>
     <a href="#main-content" class="skip">{et ? 'Jätka põhisisu juurde' : 'Skip to main content'}</a>
 
-    <div class="rail">
-      <a class="badge" href={calendarUrl}>{et ? 'Kava' : 'Dates'}</a>
+    <header class="top">
       <a class="logo" href={`/${language}/`} aria-label={homeLabel}><img src="/logo.svg" alt="" width="256" height="99" /></a>
-      <LanguageSwitcher currentLang={language} href={alternateUrl} />
-    </div>
-    <nav class="stripes" aria-label={et ? 'Põhimenüü' : 'Main menu'}><Navigation language={language as 'et' | 'en'} /></nav>
-
-    <div class="topbar">
-      <a class="logo" href={`/${language}/`} aria-label={homeLabel}><img src="/logo.svg" alt="" width="256" height="99" /></a>
-      <LanguageSwitcher currentLang={language} href={alternateUrl} />
+      <RopeMenu language={language as 'et' | 'en'} langHref={langHref} />
       <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" data-close={et ? 'Sulge' : 'Close'}>{et ? 'Menüü' : 'Menu'}</button>
-    </div>
-    <nav class="menu" id="menu" hidden aria-label={et ? 'Menüü' : 'Menu'}><Navigation language={language as 'et' | 'en'} /></nav>
+    </header>
+    <nav class="menu" id="menu" hidden aria-label={et ? 'Menüü' : 'Menu'}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 4C40 -2 110 8 96 17S-6 24 6 34 104 40 95 51 -8 58 6 68 108 74 94 85 40 96 -2 92" /></svg>
+      {items.map(i => <a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a>)}
+      <a href={langHref} hreflang={et ? 'en' : 'et'} lang={et ? 'en' : 'et'}>{et ? 'English' : 'Eesti'}</a>
+    </nav>
 
-    <div class="site">
       <main id="main-content"><slot /></main>
       <footer class="contact wrap" id="kontakt">
         <div class="cols">
@@ -113,7 +110,6 @@ const organizationJsonLd = JSON.stringify({
           <p class="big"><a href="https://www.facebook.com/ZugaDance">Facebook</a><br /><a href="https://www.instagram.com/zugadance">Instagram</a></p>
         </div>
       </footer>
-    </div>
 
     <script>
       const button = document.getElementById('menu-button')!;
@@ -128,7 +124,7 @@ const organizationJsonLd = JSON.stringify({
       button.addEventListener('click', () => toggle(menu.hidden));
       menu.addEventListener('click', e => { if ((e.target as Element).closest('a')) toggle(false); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
-      matchMedia('(min-width: 761px)').addEventListener('change', () => toggle(false));
+      matchMedia('(min-width: 1121px)').addEventListener('change', () => toggle(false));
 
       // Leht on staatiline: peida "Tulemas" alt ka need etendused, mis on pärast ehitamist möödunud
       const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Tallinn' }).format(new Date());

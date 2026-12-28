@@ -14,28 +14,29 @@
 }
 
 @layer base {
-  :root { --rail: 84px; --stripe: 32px; --gap: clamp(18px, 3.2vw, 48px); color-scheme: light; }
-  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  :root { --top: 108px; --gap: max(clamp(18px, 3.2vw, 48px), (100vw - 1360px) / 2); color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--top); }
   body { font: 400 17px/1.6 var(--font-body); color: #000; background: #fff; }
   h1, h2, h3 { font-family: var(--font-heading); font-weight: 900; line-height: 1.08; overflow-wrap: break-word; }
   :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 }
 
 @layer components {
-  /* Raam: must riba vasakul, püstised menüütulbad paremal */
-  .site { margin-left: var(--rail); margin-right: calc(var(--stripe) * 5); }
-  .rail { position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 40; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 0 20px; }
-  .rail .logo { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: var(--rail); height: 230px; display: flex; align-items: center; justify-content: center; }
-  .rail .logo img { flex: none; width: 230px; max-width: none; rotate: -90deg; filter: invert(1); }
-  .badge { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: var(--color-accent); color: #000; font: 400 14px/1 var(--font-type); text-transform: uppercase; rotate: -10deg; transition: rotate .25s; }
-  .badge:hover { rotate: 10deg; }
-  .lang { font: 400 15px/1 var(--font-type); text-transform: uppercase; writing-mode: vertical-rl; rotate: 180deg; padding: 12px 10px; }
-  .lang:hover { color: var(--color-accent); }
-  .stripes { position: fixed; inset: 0 0 0 auto; z-index: 40; display: flex; background: #fff; }
-  .stripes a { width: var(--stripe); border-left: 2px solid #000; writing-mode: vertical-rl; display: flex; align-items: center; padding-top: 22px; font: 400 15px/1 var(--font-type); text-transform: uppercase; transition: background .15s; }
-  .stripes a:hover { background: var(--color-accent); }
-  .stripes a[aria-current] { background: #000; color: #fff; }
-  .topbar { display: none; }
+  /* Päis: logo joon läheb üle nööriks, millel menüüsõnad tantsivad */
+  .top { position: sticky; top: 0; z-index: 40; display: flex; height: var(--top); background: #000; color: #fff; overflow: hidden; }
+  .top .logo { flex: none; margin: 19px -12px 0 max(0px, var(--gap) - 24px); height: 76px; }
+  .top .logo img { width: 197px; height: 76px; filter: invert(1); }
+  .top button { display: none; }
+  .rope { position: relative; flex: 1; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 var(--gap) 0 clamp(56px, 7vw, 120px); }
+  .rope svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rope path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .rope a { position: relative; display: flex; height: 100%; padding-top: 40px; font-weight: 900; font-size: clamp(16px, 1.75vw, 25px); line-height: 1; text-transform: uppercase; }
+  .rope a span { display: block; transform-origin: 50% 100%; }
+  .rope.live a { padding-top: 0; }
+  .rope.live a span { height: 1em; margin-top: -.88em; }
+  .rope a:focus-visible { outline-offset: -4px; }
+  .rope .ball { display: none; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% -30%, transparent 62%, #000 63% 70%, transparent 71%), var(--color-accent); }
+  .rope.live .ball { display: block; }
 
   .wrap { padding: clamp(44px, 6vw, 84px) var(--gap); }
   .title { font-size: clamp(30px, 4.4vw, 56px); text-transform: uppercase; }
@@ -45,10 +46,10 @@
   .meta { font: 400 15px/1.45 var(--font-type); }
 
   /* Avaleht */
-  .hero { position: relative; min-height: min(100svh, 900px); display: flex; flex-direction: column; justify-content: flex-end; background: #000; color: #fff; overflow: hidden; }
+  .hero { position: relative; min-height: min(100svh - var(--top), 860px); display: flex; flex-direction: column; justify-content: flex-end; background: #000; color: #fff; overflow: hidden; }
   .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .85)); }
-  .hero > div { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding: var(--gap); }
+  .hero > div { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding: clamp(20px, 3.2vw, 48px) var(--gap); }
   .hero h1 { font-size: clamp(38px, 7vw, 104px); line-height: .98; text-transform: uppercase; }
   .round { flex: none; display: grid; place-content: center; text-align: center; border: 1.5px solid #000; border-radius: 50%; width: 92px; height: 92px; font: 400 14px/1.25 var(--font-body); text-transform: uppercase; background: #fff; color: #000; transition: background .15s, scale .15s; }
   .round:hover { background: var(--color-accent); scale: 1.06; }
@@ -73,7 +74,7 @@
   .card:hover img { scale: 1.04; }
   .card h3 { font-size: clamp(18px, 1.5vw, 24px); margin: 16px 0 8px; text-transform: uppercase; }
   .card:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .card .meta { margin-left: 33%; }
+ 
 
   .about { background: var(--color-accent); }
   .about .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px 56px; }
@@ -88,7 +89,8 @@
   .contact a:hover { color: var(--color-accent); }
 
   /* Alamlehe avaplokk ja sisu */
-  .cover { background: #000; color: #fff; padding: var(--gap); }
+  .cover { background: #000; color: #fff; padding: clamp(20px, 2.6vw, 40px) var(--gap) clamp(24px, 3.2vw, 48px); }
+  .cover.wide .media { width: 100%; height: min(60svh, 620px); object-fit: cover; }
   .cover h1 { font-size: clamp(32px, 5.4vw, 76px); text-transform: uppercase; }
   .cover p { font: 400 clamp(17px, 1.5vw, 20px)/1.45 var(--font-type); max-width: 46em; margin-top: 14px; }
   .cover .media { display: block; margin-top: clamp(22px, 3vw, 40px); max-width: 100%; max-height: 72svh; width: auto; height: auto; }
@@ -126,19 +128,30 @@
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 100px; top: 12px; z-index: 60; background: #fff; padding: 12px 18px; }
 
-  @media (max-width: 1100px) { :root { --rail: 68px; --stripe: 28px; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rail .logo img { width: 200px; } .badge { width: 58px; height: 58px; font-size: 13px; } }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .menu { position: fixed; inset: var(--top) 0 0; z-index: 39; background: #000; color: #fff; padding: 3svh 20px 24px; overflow: auto; display: flex; flex-direction: column; justify-content: space-around; }
+  .menu[hidden] { display: none; }
+  .menu svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .menu path { fill: none; stroke: #fff; stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+  .menu a { position: relative; background: #000; padding: 6px 12px; font-weight: 900; font-size: min(11vw, 7svh); line-height: 1.05; text-transform: uppercase; animation: swing .7s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+  .menu a:nth-of-type(odd) { align-self: flex-start; rotate: -5deg; }
+  .menu a:nth-of-type(even) { align-self: flex-end; rotate: 4deg; }
+  .menu a:nth-of-type(3n) { rotate: 3deg; }
+  .menu a:nth-of-type(2) { animation-delay: .05s; } .menu a:nth-of-type(3) { animation-delay: .1s; } .menu a:nth-of-type(4) { animation-delay: .15s; } .menu a:nth-of-type(5) { animation-delay: .2s; } .menu a:nth-of-type(6) { animation-delay: .25s; }
+  .menu a[aria-current] { color: var(--color-accent); }
+  @keyframes swing { from { transform: translateY(-40px) rotate(14deg); opacity: 0; } }
+
+  @media (min-width: 1121px) { .menu { display: none; } }
+  @media (max-width: 1120px) {
+    :root { --top: 72px; }
+    .rope { display: none; }
+    .top { justify-content: space-between; align-items: center; }
+    .top .logo { margin: 0; height: 58px; }
+    .top .logo img { width: 150px; height: 58px; }
+    .top button { display: block; margin-right: 6px; min-height: 48px; padding: 0 14px; font-weight: 900; font-size: 18px; text-transform: uppercase; rotate: -4deg; }
+  }
   @media (max-width: 760px) {
-    :root { scroll-padding-top: 80px; }
-    .site { margin: 0; }
-    .rail, .stripes { display: none; }
-    .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 6px; min-height: 64px; padding: 0 8px 0 18px; background: #000; color: #fff; }
-    .topbar .logo { margin-right: auto; }
-    .topbar .logo img { height: 50px; width: auto; filter: invert(1); }
-    .topbar .lang { writing-mode: initial; rotate: none; padding: 16px 12px; }
-    .topbar button { min-height: 48px; padding: 0 12px; font: 400 17px/1 var(--font-type); text-transform: uppercase; }
-    .menu { position: fixed; inset: 64px 0 0; z-index: 39; background: var(--color-accent); padding: 20px 18px; overflow: auto; }
-    .menu a { display: block; padding: 14px 0; border-bottom: 1.5px solid #000; font-weight: 900; font-size: 30px; line-height: 1.15; text-transform: uppercase; }
-    .hero { min-height: calc(92svh - 64px); }
+    .hero { min-height: calc(92svh - var(--top)); }
     .next { width: 176px; height: 176px; }
     .next strong { font-size: 18px; }
     .events li { grid-template-columns: minmax(0, 1fr) 84px; }
@@ -149,6 +162,5 @@
     .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 480px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-  @media (min-width: 761px) { .menu { display: none; } }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }

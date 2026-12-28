@@ -1,8 +1,8 @@
 ---
-interface Props { title: string; subtitle?: string; imageUrl?: string; videoUrl?: string }
-const { title, subtitle, imageUrl, videoUrl } = Astro.props;
+interface Props { title: string; subtitle?: string; imageUrl?: string; videoUrl?: string; /** Pilt üle kogu laiuse, servad võib kärpida */ wide?: boolean }
+const { title, subtitle, imageUrl, videoUrl, wide } = Astro.props;
 ---
-<header class="cover">
+<header class:list={['cover', { wide }]}>
   <h1>{title}</h1>
   {subtitle && <p>{subtitle}</p>}
   {videoUrl ? (
