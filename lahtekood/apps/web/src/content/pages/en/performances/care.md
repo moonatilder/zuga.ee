@@ -5,7 +5,7 @@ language: en
 type: detail
 category: etendused
 status: published
-hero_image: /images/etendused-hool-hero.webp
+hero_image: /images/etendused-hool-foto-hero.webp
 translated:
 - language: et
   slug: hool
