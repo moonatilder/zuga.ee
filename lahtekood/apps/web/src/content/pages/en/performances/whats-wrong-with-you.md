@@ -22,7 +22,7 @@ translated:
   - language: et
     slug: mis-sul-viga-on
 hero_image: /images/performances/mis-sul-viga-on/mis-sul-viga-on-visull.jpeg
-hero_video: /videos/performances/mis-sul-viga-on/hero.mp4
+hero_video: /videos/performances/mis-sul-viga-on/hero-stl.mp4
 premiere:
   date: "2026-03-20"
   time: "19:00"
