@@ -17,6 +17,12 @@ gallery:
     description: "Photo: Alana Proosa"
   - url: /images/performances/ilma/alana-proosa-111.jpg
     description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-1.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-2.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-3.webp
+    description: "Photo: Alana Proosa"
 videos:
   - platform: err
     url: https://vod.err.ee/hls/uudised/f923793435785f60bf71e5bbd793ca9c/v/master.m3u8
