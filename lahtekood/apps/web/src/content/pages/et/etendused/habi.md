@@ -30,7 +30,28 @@ gallery:
     description: "Etendusest \"Häbi\""
   - url: /images/performances/habi/foto-9.webp
     description: "Etendusest \"Häbi\""
-premiere_date: '2021'
+premiere_date: "2021-10"
 ---
 
 # Häbi
+
+Ma tõmban pea õlgade vahele ja kahanen iseenese varjuks. Pühin end koos prahiga siia vaiba alla peitu. Et ainult ei peaks enam endale ja teistele silma vaatama, et ei peaks valusalt tõdema, kui hädine, armetu ja saamatu ma tegelikult olen. Agressiivsusega varjan oma haprust, siis sa ehk ei märka, kui eksinud, hirmul ja üksi ma olen. Ma tahaksin pesta selle põranda puhtaks ja alustada uuesti, aga aega enam tagasi ei keera, tehtud tegusid olematuks ei muuda.
+
+Helena Krinali ja ZUGA tantsijate lavastuse eesmärk on uurida kehaliselt häbi väljendusi, reaktsioone, kokkupuutepunkte ja mõju. Olles täiesti põhjendatud emotsionaalne reaktsioon iga inimese elus, on häbi, sageli tahtmatult, ääretult kaval mehhanism nii eneseregulatsiooniks, enesekaitseks kui ka teiste inimeste käitumise piiritlemiseks ja kontrolli all hoidmiseks. Koostöös tantsijatega loob lavastaja kehalis-sensoorse atmosfääri, mille kaudu püütakse mõjutada ka publiku mõtteid, tundmisi ja tundlikkust häbi suhtes.
+
+## Lavastusmeeskond
+
+**Idee ja koreograafia:** Helena Krinal
+**Tantsijad:** Ajjar Ausma, Helen Reitsnik, Tiina Mölder
+**Helilooja:** Liisa Hirsch
+**Kunstnik:** Keili Retter
+**Valguskunstnik:** Oliver Kulpsoo
+**Dramaturg:** Katrin Ruus
+**Tootja:** Väike Objekt A
+**Kaasproduktsioon:** Sõltumatu Tantsu Lava, Zuga Ühendatud Tantsijad
+
+## Kajastused
+
+- [Nagu päev Balti jaamas](https://sirp.ee/s1-artiklid/teater/nagu-paev-balti-jaamas/) – Peeter Sauter, Sirp, 22. oktoober 2021
+- [Lavastaja Helena Krinal räägib oma uuest tantsuetendusest "Häbi"](https://r2.err.ee/1608361092/r2-pulss-lavastaja-helena-krinal-raagib-oma-uuest-tantsuetendusest-habi) – Robin Juhkental, R2 Pulss, 6. oktoober 2021
+- [Esietendub Helena Krinali ja ZUGA uus tantsulavastus "Häbi"](https://kultuur.err.ee/1608359790/esietendub-helena-krinali-ja-zuga-uus-tantsulavastus-habi) – ERR Kultuur, 5. oktoober 2021
