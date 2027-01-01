@@ -8,7 +8,7 @@ category: etendused
 order: 1
 status: published
 page_type: performance
-age_recommendation: 10+
+age_recommendation: 12+
 collaboration:
   - Peaasi.ee
 credits:
