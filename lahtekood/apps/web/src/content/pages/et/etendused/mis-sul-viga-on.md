@@ -115,7 +115,7 @@ Enne lavastuse loomisprotsessi käis Zuga koolides noortega teemat avamas ning l
 **Valguskunstnik:** Siim Reispass
 **Produtsent:** Ingrid Kääramees ja Pille-Triinu Maiste
 
-**Vanusesoovitus:** Sobiv kõigile alates 10. eluaastast
+**Vanusesoovitus:** Sobiv kõigile alates 12. eluaastast
 
 ## Piletid
 

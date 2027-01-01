@@ -114,7 +114,7 @@ Young people's minds seem completely peculiar and unique to adults. Everything t
 **Lighting design:** Siim Reispass
 **Producer:** Ingrid Kääramees and Pille-Triinu Maiste
 
-**Age recommendation:** Suitable for ages 10 and up
+**Age recommendation:** Suitable for ages 12 and up
 
 ## Tickets
 
