@@ -62,7 +62,7 @@ premiere:
 
 What does the weather do to us or we to the weather, what do we hear and see about the weather? What will tomorrow’s weather bring? Will we be left without our weather?
 
-**Premiere:** October 26, 2024, Sõltumatu Tantsu Lava
+**Premiere:** October 26, 2024, Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 **Duration:** 1 hour
 **Recommended age:** 10 years and up
 

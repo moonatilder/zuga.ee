@@ -9,7 +9,7 @@ status: published
 original_url: https://www.zuga.ee/en/english-the-great-unknown
 page_type: performance
 premiere_date: 2022-03-10T00:00:00.000Z
-venue: Independent Dance Stage
+venue: Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 duration: 60
 translated:
   - language: et
@@ -102,7 +102,7 @@ Long live the great unknown, may our future be deep, beautiful, and all-encompas
 **Dramaturg:** Andri Luup
 **Technical Support:** Marko Odar
 
-**Premiere:** March 10, 2022 at Independent Dance Stage
+**Premiere:** March 10, 2022 at Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 **Duration:** 1 hour
 
 **Photos:** Alan Proosa

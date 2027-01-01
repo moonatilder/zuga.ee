@@ -2,7 +2,7 @@
 id: stl
 name:
   et: Sõltumatu Tantsu Lava
-  en: Independent Dance Stage
+  en: "Sõltumatu Tantsu Lava (STL, Independent Dance Stage)"
 short_name: STL
 address:
   street: Telliskivi 60a/9

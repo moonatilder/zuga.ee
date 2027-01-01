@@ -8,7 +8,7 @@ category: etendused
 status: published
 page_type: performance
 premiere_date: 2018-03-16T00:00:00.000Z
-venue: Independent Dance Stage
+venue: Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 translated:
   - language: et
     slug: tempo
@@ -32,4 +32,4 @@ Which are the moments that could last longer? Which are the moments that stay in
 ### Creative Team
 
 **Concept and direction:** United Dancers of Zuga
-**Premiere:** March 16, 2018, Independent Dance Stage
+**Premiere:** March 16, 2018, Sõltumatu Tantsu Lava (STL, Independent Dance Stage)

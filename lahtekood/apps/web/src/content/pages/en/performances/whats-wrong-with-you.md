@@ -117,7 +117,7 @@ knowledge_base_sources:
 
 # What's wrong with you?!
 
-**Premieres:** March 19-21, 2026, Sõltumatu Tantsu Lava
+**Premieres:** March 19-21, 2026, Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 
 Zuga's new performance takes on mental health. Like a large and sensitive animal, it lives in our home, in our room, under our blanket, in our head. What does it want from us? What does it need? What's wrong with it?
 

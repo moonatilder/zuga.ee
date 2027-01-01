@@ -13,23 +13,23 @@ translated:
 hero_image: /images/etendused-suurtele-habi-hero.jpg
 gallery:
   - url: /images/performances/habi/foto-1.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-2.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-3.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-4.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-5.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-6.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-7.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-8.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
   - url: /images/performances/habi/foto-9.webp
-    description: "Etendusest \"Häbi\""
+    description: "Foto: Anastasia Semjonova"
 premiere_date: "2021-10"
 ---
 
@@ -49,6 +49,7 @@ Helena Krinali ja ZUGA tantsijate lavastuse eesmärk on uurida kehaliselt häbi 
 **Dramaturg:** Katrin Ruus
 **Tootja:** Väike Objekt A
 **Kaasproduktsioon:** Sõltumatu Tantsu Lava, Zuga Ühendatud Tantsijad
+**Fotod:** Anastasia Semjonova
 
 ## Kajastused
 

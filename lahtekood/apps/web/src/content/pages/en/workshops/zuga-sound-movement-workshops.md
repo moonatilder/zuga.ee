@@ -19,7 +19,7 @@ tickets:
 booking:
   required: true
   contact:
-    name: "Independent Dance Stage"
+    name: "Sõltumatu Tantsu Lava (STL, Independent Dance Stage)"
     email: "info@stl.ee"
   requirements:
     space: "At home, outdoors, in the forest, at school"
@@ -115,6 +115,6 @@ The workshop begins with standing alone and concentrating, then we discover our 
 
 ### Charity
 
-Independent Dance Stage has joined [Charity Foundation Help Children](http://www.aitanlapsi.ee/), which helps underprivileged children get to the theater. Teachers and instructors who notice both the opportunity and the need play an important role in getting children to the theater.
+Sõltumatu Tantsu Lava (STL, Independent Dance Stage) has joined [Charity Foundation Help Children](http://www.aitanlapsi.ee/), which helps underprivileged children get to the theater. Teachers and instructors who notice both the opportunity and the need play an important role in getting children to the theater.
 
 More detailed practical guidance on how underprivileged children can get to the theater can be found on the Estonian Association of Performing Arts Institutions website at: [http://eeteal.ee/?s=38](http://eeteal.ee/?s=38).

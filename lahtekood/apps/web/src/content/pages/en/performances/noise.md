@@ -65,9 +65,9 @@ In a world where noise has become the norm, it is the silence that terrifies us.
 
 **Production:** Väike Objekt A and United Dancers of Zuga
 
-**Co-production:** krinal | mansour and Sõltumatu Tantsu Lava
+**Co-production:** krinal | mansour and Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 
-**Premiere:** 6.06.2019 at Sõltumatu Tantsu Lava in Tallinn, Estonia
+**Premiere:** 6.06.2019 at Sõltumatu Tantsu Lava (STL, Independent Dance Stage) in Tallinn, Estonia
 
 ### Reviews and Coverage
 

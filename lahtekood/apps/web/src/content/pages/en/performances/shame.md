@@ -13,23 +13,23 @@ translated:
 hero_image: /images/etendused-suurtele-habi-hero.jpg
 gallery:
   - url: /images/performances/habi/foto-1.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-2.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-3.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-4.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-5.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-6.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-7.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-8.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
   - url: /images/performances/habi/foto-9.webp
-    description: "From performance \"Shame\""
+    description: "Photo: Anastasia Semjonova"
 premiere_date: "2021-10"
 ---
 
@@ -48,4 +48,5 @@ The aim of the production of Helena Krinal and ZUGA dancers is to study the expr
 **Lighting Designer:** Oliver Kulpsoo
 **Dramaturg:** Katrin Ruus
 **Producer:** Väike Objekt A
-**Co-production:** Independent Dance Stage, United Dancers of Zuga
+**Co-production:** Sõltumatu Tantsu Lava (STL, Independent Dance Stage), United Dancers of Zuga
+**Photos:** Anastasia Semjonova

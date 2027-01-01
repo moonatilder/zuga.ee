@@ -12,7 +12,7 @@ venue: Kumu Art Museum
 age_recommendation: Kindergarten senior group, grades 1-6
 duration: 90
 price: 7
-collaboration: Kumu Art Museum, Independent Dance Stage
+collaboration: Kumu Art Museum, Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 related_exhibition: Jeremy Shaw. Phase Shifting Index
 translated:
   - language: et
@@ -26,9 +26,9 @@ videos:
 
 ## Future Movers
 
-**Kumu and Independent Dance Stage collaboration educational visit**
+**Kumu and Sõltumatu Tantsu Lava (STL, Independent Dance Stage) collaboration educational visit**
 
-Kumu and Independent Dance Stage invited senior kindergarten children and grades 1-6 students to the exhibition "[Jeremy Shaw. Phase Shifting Index](https://kunstimuuseum.ekm.ee/syndmus/jeremy-shaw-phase-shifting-index/)". The educational visit created in collaboration between Kumu and United Dancers of Zuga consisted of a physically engaging exhibition experience and a creative movement workshop.
+Kumu and Sõltumatu Tantsu Lava (STL, Independent Dance Stage) invited senior kindergarten children and grades 1-6 students to the exhibition "[Jeremy Shaw. Phase Shifting Index](https://kunstimuuseum.ekm.ee/syndmus/jeremy-shaw-phase-shifting-index/)". The educational visit created in collaboration between Kumu and United Dancers of Zuga consisted of a physically engaging exhibition experience and a creative movement workshop.
 
 ### The Educational Visit
 
@@ -82,5 +82,5 @@ Contemporary art, space, narrative, dance, body, emotions, technology's impact o
 **Partners:**
 
 - [United Dancers of Zuga](https://www.zuga.ee/)
-- [Independent Dance Stage](https://stl.ee/)
+- [Sõltumatu Tantsu Lava (STL, Independent Dance Stage)](https://stl.ee/)
 - [Kumu Art Museum](https://kumu.ekm.ee/)

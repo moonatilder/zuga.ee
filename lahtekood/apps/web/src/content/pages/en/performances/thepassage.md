@@ -9,7 +9,7 @@ status: published
 original_url: https://www.zuga.ee/en/english-thepassage
 page_type: performance
 premiere_date: 2014-11-21T00:00:00.000Z
-venue: Independent Dance Stage
+venue: Sõltumatu Tantsu Lava (STL, Independent Dance Stage)
 age_recommendation: 6-10
 awards:
   - Salme Reek Award nominee 2014
