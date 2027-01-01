@@ -11,20 +11,26 @@ translated:
   - language: et
     slug: habi
 hero_image: /images/etendused-suurtele-habi-hero.jpg
-videos:
-  - platform: youtube
-    title: Zuga video greeting
-    url: https://www.youtube.com/embed/qp22v58UQnw
+gallery:
+  - url: /images/performances/habi/foto-1.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-2.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-3.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-4.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-5.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-6.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-7.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-8.webp
+    description: "From performance \"Shame\""
+  - url: /images/performances/habi/foto-9.webp
+    description: "From performance \"Shame\""
 premiere_date: '2021'
 ---
 
 # Shame
-
-## Gallery
-
-This performance features 7 gallery images.
-Photo gallery from Shame performance
-
-## Video
-
-Zuga video greeting

@@ -11,20 +11,26 @@ translated:
   - language: en
     slug: shame
 hero_image: /images/etendused-suurtele-habi-hero.jpg
-videos:
-  - platform: youtube
-    title: Zuga videotervitus
-    url: https://www.youtube.com/embed/qp22v58UQnw
+gallery:
+  - url: /images/performances/habi/foto-1.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-2.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-3.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-4.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-5.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-6.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-7.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-8.webp
+    description: "Etendusest \"Häbi\""
+  - url: /images/performances/habi/foto-9.webp
+    description: "Etendusest \"Häbi\""
 premiere_date: '2021'
 ---
 
 # Häbi
-
-## Gallery
-
-This performance features 7 gallery images.
-Fotogalerii etendusest Häbi
-
-## Video
-
-Zuga videotervitus

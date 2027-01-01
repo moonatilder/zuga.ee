@@ -106,6 +106,7 @@
   .facts dd { font-weight: 600; }
   .prose { max-width: 44em; padding: clamp(32px, 4vw, 56px) var(--gap); color: #000; font-size: 17px; }
   .prose:not(:has(> :not(h1:first-child))) { display: none; }
+  .prose:not(:has(> :not(h1:first-child))) + .part { padding-top: clamp(32px, 4vw, 56px); }
   .prose > h1:first-child { display: none; }
   .prose :is(h1, h2, h3, h4, strong, a, blockquote) { color: #000; }
   .prose :is(h1, h2) { font-size: 27px; font-weight: 900; line-height: 1.15; }
