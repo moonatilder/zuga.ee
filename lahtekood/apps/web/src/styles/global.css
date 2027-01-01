@@ -99,6 +99,7 @@
   .cover.wide .media { width: 100%; height: min(60svh, 620px); object-fit: cover; }
   .cover h1 { font-size: clamp(32px, 5.4vw, 76px); }
   .cover p { font: 400 clamp(17px, 1.5vw, 20px)/1.45 var(--font-type); max-width: 46em; margin-top: 14px; }
+  .cover .credit { font-size: 13px; margin-top: 8px; }
   .cover .media { display: block; margin-top: clamp(22px, 3vw, 40px); max-width: 100%; max-height: 72svh; width: auto; height: auto; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 22px 36px; padding: 34px var(--gap) 0; }
   .facts dt { font: 400 15px/1.4 var(--font-type); text-transform: uppercase; }

@@ -1,6 +1,6 @@
 ---
-interface Props { title: string; subtitle?: string; imageUrl?: string; videoUrl?: string; /** Pilt üle kogu laiuse, servad võib kärpida */ wide?: boolean }
-const { title, subtitle, imageUrl, videoUrl, wide } = Astro.props;
+interface Props { title: string; subtitle?: string; imageUrl?: string; videoUrl?: string; credit?: string; /** Pilt üle kogu laiuse, servad võib kärpida */ wide?: boolean }
+const { title, subtitle, imageUrl, videoUrl, credit, wide } = Astro.props;
 ---
 <header class:list={['cover', { wide }]}>
   <h1>{title}</h1>
@@ -8,4 +8,5 @@ const { title, subtitle, imageUrl, videoUrl, wide } = Astro.props;
   {videoUrl ? (
     <video class="media" autoplay muted loop playsinline preload="metadata" poster={imageUrl}><source src={videoUrl} type="video/mp4" /></video>
   ) : imageUrl && <img class="media" src={imageUrl} alt="" />}
+  {credit && <p class="credit">{credit}</p>}
 </header>

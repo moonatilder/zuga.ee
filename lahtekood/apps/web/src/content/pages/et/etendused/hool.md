@@ -6,6 +6,7 @@ type: detail
 category: etendused
 status: published
 hero_image: /images/etendused-hool-foto-hero.webp
+hero_credit: Ekaterina Soorsk
 translated:
 - language: en
   slug: care
