@@ -62,6 +62,7 @@ export const pagesSchema = z.object({
 
   // Media fields
   hero_image: z.string().optional(),
+  hero_credit: z.string().optional(), // Avapildi fotograaf
   hero_video: z.string().optional(),
   background_color: z.string().optional(),
   gallery: z.array(z.object({

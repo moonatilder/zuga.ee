@@ -35,6 +35,7 @@ const archive = et ? '/et/kalender/olnud' : '/en/calendar/past';
 >
   <section class="hero" id="hero">
     <img src={page.data.hero_image} alt="" fetchpriority="high" />
+    {page.data.hero_credit && <p class="credit">{et ? 'Foto' : 'Photo'}: {page.data.hero_credit}</p>}
     <div>
       <h1>{et ? <>Zuga<br />Ühendatud<br />Tantsijad</> : <>United<br />Dancers<br />of Zuga</>}</h1>
       {next[0] && (

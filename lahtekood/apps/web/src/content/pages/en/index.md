@@ -7,7 +7,8 @@ category: about
 status: published
 original_url: https://www.zuga.ee/en/english
 page_type: landing
-hero_image: /images/hero-bg.webp
+hero_image: /images/avaleht-hero.webp
+hero_credit: Teet Raik
 gallery:
   - url: https://lh6.googleusercontent.com/XYFt3guk7-04c4vTE2eBeREZ2gr-y_qk6dQynFpo47A0Pny9TMHIeE8Ta0-XCItOkv2VNjQEgz08650ckLYVL5UrJQqv-ALrzDvj0HL5Nv44GdGkqDgbLUxN-R1f9fbQGQ=w1280
     width: 1280

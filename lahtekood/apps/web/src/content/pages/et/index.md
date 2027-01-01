@@ -7,7 +7,8 @@ category: about
 status: published
 original_url: https://www.zuga.ee/et/index
 page_type: landing
-hero_image: /images/hero-bg.webp
+hero_image: /images/avaleht-hero.webp
+hero_credit: Teet Raik
 videos:
   - platform: youtube
     title: Zuga video tervitus
