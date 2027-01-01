@@ -11,17 +11,23 @@ age_recommendation: 10+
 duration: 60
 hero_image: /images/performances/ilma/hero.jpg
 gallery:
-  - url: /images/performances/ilma/alana-proosa-23.jpg
-    description: "Photo: Alana Proosa"
-  - url: /images/performances/ilma/alana-proosa-31.jpg
-    description: "Photo: Alana Proosa"
-  - url: /images/performances/ilma/alana-proosa-111.jpg
-    description: "Photo: Alana Proosa"
   - url: /images/performances/ilma/foto-1.webp
     description: "Photo: Alana Proosa"
   - url: /images/performances/ilma/foto-2.webp
     description: "Photo: Alana Proosa"
   - url: /images/performances/ilma/foto-3.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-4.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-5.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-6.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-8.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-9.webp
+    description: "Photo: Alana Proosa"
+  - url: /images/performances/ilma/foto-10.webp
     description: "Photo: Alana Proosa"
 videos:
   - platform: err
