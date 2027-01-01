@@ -24,6 +24,27 @@ translated:
     slug: whats-wrong-with-you
 hero_image: /images/performances/mis-sul-viga-on/mis-sul-viga-on-visull.jpeg
 hero_video: /videos/performances/mis-sul-viga-on/hero-stl.mp4
+gallery:
+  - url: /images/performances/mis-sul-viga-on/foto-1.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-2.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-3.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-4.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-5.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-6.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-7.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-8.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-9.webp
+    description: "Foto: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-10.webp
+    description: "Foto: Teet Raik"
 premiere:
   date: "2026-03-20"
   time: "19:00"
@@ -114,6 +135,7 @@ Enne lavastuse loomisprotsessi käis Zuga koolides noortega teemat avamas ning l
 **Lavakunstnik:** Illimar Vihmar
 **Valguskunstnik:** Siim Reispass
 **Produtsent:** Ingrid Kääramees ja Pille-Triinu Maiste
+**Fotod:** Teet Raik
 
 **Vanusesoovitus:** Sobiv kõigile alates 12. eluaastast
 

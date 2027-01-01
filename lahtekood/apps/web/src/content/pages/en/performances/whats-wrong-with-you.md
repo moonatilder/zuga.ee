@@ -23,6 +23,27 @@ translated:
     slug: mis-sul-viga-on
 hero_image: /images/performances/mis-sul-viga-on/mis-sul-viga-on-visull.jpeg
 hero_video: /videos/performances/mis-sul-viga-on/hero-stl.mp4
+gallery:
+  - url: /images/performances/mis-sul-viga-on/foto-1.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-2.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-3.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-4.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-5.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-6.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-7.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-8.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-9.webp
+    description: "Photo: Teet Raik"
+  - url: /images/performances/mis-sul-viga-on/foto-10.webp
+    description: "Photo: Teet Raik"
 premiere:
   date: "2026-03-20"
   time: "19:00"
@@ -113,6 +134,7 @@ Young people's minds seem completely peculiar and unique to adults. Everything t
 **Set design:** Illimar Vihmar
 **Lighting design:** Siim Reispass
 **Producer:** Ingrid Kääramees and Pille-Triinu Maiste
+**Photos:** Teet Raik
 
 **Age recommendation:** Suitable for ages 12 and up
 
